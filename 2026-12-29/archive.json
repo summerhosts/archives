@@ -1,14 +1,50 @@
 {
   "schema_version": 2,
-  "archived_at": "2026-12-28T16:24:57.091Z",
+  "archived_at": "2026-12-28T23:17:03.945Z",
   "requested_channel_ids": [
+    "1579737775295561759",
+    "1575360971344715887",
     "1579225158944686242",
     "1585818092708298782",
-    "1579225160374816870",
-    "1537969616008118363",
-    "1533809736603009075"
+    "1579225160374816870"
   ],
   "guilds": {
+    "1568530996461314158": {
+      "id": "1568530996461314158",
+      "name": "Relic",
+      "description": "The fast lane for computing. Relic builds frontier Origin models and a globally distributed edge network for object storage, databases and apps.",
+      "owner_id": "1049816501567373383",
+      "created_at": "2026-11-07T07:42:11.453Z",
+      "icon": "assets/guilds/icon_1568530996461314158.png",
+      "banner": null,
+      "channel_ids": [
+        "1575360310007562280",
+        "1575360621937954887",
+        "1575360971344715887",
+        "1575361863791804476",
+        "1575362139684601876",
+        "1575362195540283482",
+        "1575364800995659836",
+        "1575364894889615442",
+        "1575571275945091177",
+        "1579737775295561759"
+      ],
+      "role_ids": [
+        "1568530996461314158",
+        "1575288181547470951",
+        "1575288775007797308",
+        "1575290283019731199",
+        "1575359810042470435",
+        "1575362777374261259",
+        "1575364457973030912",
+        "1575368125241888839",
+        "1575370038284779604",
+        "1579349710433681450"
+      ],
+      "member_ids": [
+        "1049816501567373383"
+      ]
+    },
     "1533809669900992562": {
       "id": "1533809669900992562",
       "name": "Altare",
@@ -103,6 +139,260 @@
     }
   },
   "channels": {
+    "1575360310007562280": {
+      "id": "1575360310007562280",
+      "guild_id": "1568530996461314158",
+      "name": "📌 — Relic",
+      "type": {
+        "name": "category",
+        "id": 4
+      },
+      "position": 0,
+      "created_at": "2026-11-26T03:59:26.685Z",
+      "parent_id": null,
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "view_channel"
+          ],
+          "deny": [
+            "send_messages",
+            "send_messages_in_threads"
+          ]
+        }
+      ],
+      "channel_ids": [
+        "1575360621937954887",
+        "1575360971344715887",
+        "1579737775295561759"
+      ]
+    },
+    "1575360621937954887": {
+      "id": "1575360621937954887",
+      "guild_id": "1568530996461314158",
+      "name": "guidelines",
+      "type": {
+        "name": "text",
+        "id": 0
+      },
+      "position": 0,
+      "created_at": "2026-11-26T04:00:41.055Z",
+      "parent_id": "1575360310007562280",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [],
+          "deny": [
+            "add_reactions",
+            "create_private_threads",
+            "create_public_threads",
+            "send_messages"
+          ]
+        }
+      ]
+    },
+    "1575360971344715887": {
+      "id": "1575360971344715887",
+      "guild_id": "1568530996461314158",
+      "name": "news",
+      "type": {
+        "name": "news",
+        "id": 5
+      },
+      "position": 1,
+      "created_at": "2026-11-26T04:02:04.360Z",
+      "parent_id": "1575360310007562280",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [],
+          "deny": [
+            "send_messages"
+          ]
+        }
+      ]
+    },
+    "1575361863791804476": {
+      "id": "1575361863791804476",
+      "guild_id": "1568530996461314158",
+      "name": "💬 — Community",
+      "type": {
+        "name": "category",
+        "id": 4
+      },
+      "position": 1,
+      "created_at": "2026-11-26T04:05:37.136Z",
+      "parent_id": null,
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "view_channel"
+          ],
+          "deny": [
+            "use_application_commands",
+            "use_external_apps"
+          ]
+        }
+      ],
+      "channel_ids": [
+        "1575362139684601876",
+        "1575362195540283482",
+        "1575364800995659836",
+        "1575364894889615442"
+      ]
+    },
+    "1575362139684601876": {
+      "id": "1575362139684601876",
+      "guild_id": "1568530996461314158",
+      "name": "general",
+      "type": {
+        "name": "text",
+        "id": 0
+      },
+      "position": 2,
+      "created_at": "2026-11-26T04:06:42.914Z",
+      "parent_id": "1575361863791804476",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "view_channel"
+          ],
+          "deny": [
+            "use_application_commands",
+            "use_external_apps"
+          ]
+        }
+      ]
+    },
+    "1575362195540283482": {
+      "id": "1575362195540283482",
+      "guild_id": "1568530996461314158",
+      "name": "media",
+      "type": {
+        "name": "text",
+        "id": 0
+      },
+      "position": 3,
+      "created_at": "2026-11-26T04:06:56.231Z",
+      "parent_id": "1575361863791804476",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "view_channel"
+          ],
+          "deny": [
+            "use_application_commands",
+            "use_external_apps"
+          ]
+        }
+      ],
+      "slowmode_delay": 5
+    },
+    "1575364800995659836": {
+      "id": "1575364800995659836",
+      "guild_id": "1568530996461314158",
+      "name": "bot-cmd",
+      "type": {
+        "name": "text",
+        "id": 0
+      },
+      "position": 4,
+      "created_at": "2026-11-26T04:17:17.420Z",
+      "parent_id": "1575361863791804476",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "use_application_commands",
+            "view_channel"
+          ],
+          "deny": [
+            "use_external_apps"
+          ]
+        }
+      ],
+      "slowmode_delay": 5
+    },
+    "1575364894889615442": {
+      "id": "1575364894889615442",
+      "guild_id": "1568530996461314158",
+      "name": "VC",
+      "type": {
+        "name": "voice",
+        "id": 2
+      },
+      "position": 0,
+      "created_at": "2026-11-26T04:17:39.806Z",
+      "parent_id": "1575361863791804476",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [
+            "read_messages",
+            "view_channel"
+          ],
+          "deny": [
+            "use_application_commands",
+            "use_external_apps"
+          ]
+        }
+      ],
+      "bitrate": 64000,
+      "rtc_region": null,
+      "user_limit": 0
+    },
+    "1575571275945091177": {
+      "id": "1575571275945091177",
+      "guild_id": "1568530996461314158",
+      "name": "server-hub",
+      "type": {
+        "name": "unknown_20",
+        "id": 20
+      },
+      "position": 0,
+      "created_at": "2026-11-26T17:57:44.884Z",
+      "parent_id": null,
+      "permission_overwrites": []
+    },
+    "1579737775295561759": {
+      "id": "1579737775295561759",
+      "guild_id": "1568530996461314158",
+      "name": "updates",
+      "type": {
+        "name": "news",
+        "id": 5
+      },
+      "position": 6,
+      "created_at": "2026-12-08T05:53:55.739Z",
+      "parent_id": "1575360310007562280",
+      "permission_overwrites": [
+        {
+          "entity_id": "1568530996461314158",
+          "entity_type": "role",
+          "allow": [],
+          "deny": [
+            "send_messages"
+          ]
+        }
+      ]
+    },
     "1533809671029129296": {
       "id": "1533809671029129296",
       "guild_id": "1533809669900992562",
@@ -430,7 +720,7 @@
     "1564478312619970580": {
       "id": "1564478312619970580",
       "guild_id": "1533809669900992562",
-      "name": "Members: 41885",
+      "name": "Members: 41911",
       "type": {
         "name": "voice",
         "id": 2
@@ -825,6 +1115,317 @@
     }
   },
   "roles": {
+    "1568530996461314158": {
+      "id": "1568530996461314158",
+      "guild_id": "1568530996461314158",
+      "name": "@everyone",
+      "primary_color": [
+        0,
+        0,
+        0
+      ],
+      "created_at": "2026-11-07T07:42:11.453Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 0,
+      "permissions": [
+        "add_reactions",
+        "attach_files",
+        "change_nickname",
+        "connect",
+        "create_instant_invite",
+        "create_polls",
+        "create_private_threads",
+        "create_public_threads",
+        "embed_links",
+        "external_emojis",
+        "external_stickers",
+        "read_message_history",
+        "read_messages",
+        "request_to_speak",
+        "send_messages",
+        "send_messages_in_threads",
+        "send_polls",
+        "send_voice_messages",
+        "set_voice_channel_status",
+        "speak",
+        "stream",
+        "use_application_commands",
+        "use_embedded_activities",
+        "use_external_apps",
+        "use_external_emojis",
+        "use_external_sounds",
+        "use_external_stickers",
+        "use_soundboard",
+        "use_voice_activation",
+        "view_channel"
+      ],
+      "managed": false,
+      "member_ids": [],
+      "icon": null
+    },
+    "1575288181547470951": {
+      "id": "1575288181547470951",
+      "guild_id": "1568530996461314158",
+      "name": "*",
+      "primary_color": [
+        0,
+        0,
+        0
+      ],
+      "created_at": "2026-11-25T23:12:49.920Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 9,
+      "permissions": [
+        "administrator"
+      ],
+      "managed": false,
+      "member_ids": [],
+      "icon": null
+    },
+    "1575288775007797308": {
+      "id": "1575288775007797308",
+      "guild_id": "1568530996461314158",
+      "name": "Naturo Cat",
+      "primary_color": [
+        0,
+        0,
+        0
+      ],
+      "created_at": "2026-11-25T23:15:11.412Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 8,
+      "permissions": [
+        "create_instant_invite"
+      ],
+      "managed": true,
+      "member_ids": [],
+      "icon": null,
+      "tags": {
+        "bot_id": "1451664003217490070"
+      }
+    },
+    "1575290283019731199": {
+      "id": "1575290283019731199",
+      "guild_id": "1568530996461314158",
+      "name": "Server Booster",
+      "primary_color": [
+        222,
+        165,
+        255
+      ],
+      "created_at": "2026-11-25T23:21:10.950Z",
+      "hoist": true,
+      "mentionable": false,
+      "position": 3,
+      "permissions": [
+        "add_reactions",
+        "attach_files",
+        "change_nickname",
+        "connect",
+        "create_events",
+        "create_expressions",
+        "create_instant_invite",
+        "create_polls",
+        "create_private_threads",
+        "create_public_threads",
+        "embed_links",
+        "external_emojis",
+        "external_stickers",
+        "mention_everyone",
+        "read_message_history",
+        "read_messages",
+        "request_to_speak",
+        "send_messages",
+        "send_messages_in_threads",
+        "send_polls",
+        "send_voice_messages",
+        "set_voice_channel_status",
+        "speak",
+        "stream",
+        "use_application_commands",
+        "use_embedded_activities",
+        "use_external_apps",
+        "use_external_emojis",
+        "use_external_sounds",
+        "use_external_stickers",
+        "use_soundboard",
+        "use_voice_activation",
+        "view_channel"
+      ],
+      "managed": true,
+      "member_ids": [],
+      "icon": "assets/guilds/roleicon_1575290283019731199.png",
+      "tags": {
+        "premium_subscriber": true
+      }
+    },
+    "1575359810042470435": {
+      "id": "1575359810042470435",
+      "guild_id": "1568530996461314158",
+      "name": "carl-bot",
+      "primary_color": [
+        0,
+        0,
+        0
+      ],
+      "created_at": "2026-11-26T03:57:27.484Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 1,
+      "permissions": [
+        "add_reactions",
+        "attach_files",
+        "ban_members",
+        "change_nickname",
+        "create_expressions",
+        "create_polls",
+        "create_private_threads",
+        "create_public_threads",
+        "embed_links",
+        "kick_members",
+        "manage_channels",
+        "manage_emojis",
+        "manage_emojis_and_stickers",
+        "manage_expressions",
+        "manage_guild",
+        "manage_messages",
+        "manage_nicknames",
+        "manage_permissions",
+        "manage_roles",
+        "manage_threads",
+        "manage_webhooks",
+        "moderate_members",
+        "read_message_history",
+        "read_messages",
+        "send_messages",
+        "send_messages_in_threads",
+        "send_polls",
+        "view_audit_log",
+        "view_channel"
+      ],
+      "managed": true,
+      "member_ids": [],
+      "icon": null,
+      "tags": {
+        "bot_id": "235148962103951360"
+      }
+    },
+    "1575362777374261259": {
+      "id": "1575362777374261259",
+      "guild_id": "1568530996461314158",
+      "name": "Support",
+      "primary_color": [
+        233,
+        228,
+        172
+      ],
+      "created_at": "2026-11-26T04:09:14.951Z",
+      "hoist": true,
+      "mentionable": false,
+      "position": 4,
+      "permissions": [],
+      "managed": false,
+      "member_ids": [],
+      "icon": "assets/guilds/roleicon_1575362777374261259.png"
+    },
+    "1575364457973030912": {
+      "id": "1575364457973030912",
+      "guild_id": "1568530996461314158",
+      "name": "Relic",
+      "primary_color": [
+        145,
+        150,
+        250
+      ],
+      "created_at": "2026-11-26T04:15:55.637Z",
+      "hoist": true,
+      "mentionable": false,
+      "position": 6,
+      "permissions": [
+        "read_messages",
+        "view_channel"
+      ],
+      "managed": false,
+      "member_ids": [
+        "1049816501567373383"
+      ],
+      "icon": "assets/guilds/roleicon_1575364457973030912.png"
+    },
+    "1575368125241888839": {
+      "id": "1575368125241888839",
+      "guild_id": "1568530996461314158",
+      "name": "Members",
+      "primary_color": [
+        209,
+        201,
+        226
+      ],
+      "created_at": "2026-11-26T04:30:29.982Z",
+      "hoist": true,
+      "mentionable": false,
+      "position": 2,
+      "permissions": [
+        "add_reactions",
+        "connect",
+        "external_emojis",
+        "external_stickers",
+        "read_messages",
+        "send_messages",
+        "send_messages_in_threads",
+        "use_external_emojis",
+        "use_external_stickers",
+        "view_channel"
+      ],
+      "managed": false,
+      "member_ids": [
+        "1049816501567373383"
+      ],
+      "icon": "assets/guilds/roleicon_1575368125241888839.png"
+    },
+    "1575370038284779604": {
+      "id": "1575370038284779604",
+      "guild_id": "1568530996461314158",
+      "name": "Security",
+      "primary_color": [
+        0,
+        0,
+        0
+      ],
+      "created_at": "2026-11-26T04:38:06.087Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 7,
+      "permissions": [
+        "administrator"
+      ],
+      "managed": true,
+      "member_ids": [],
+      "icon": null,
+      "tags": {
+        "bot_id": "651095740390834176"
+      }
+    },
+    "1579349710433681450": {
+      "id": "1579349710433681450",
+      "guild_id": "1568530996461314158",
+      "name": "Altare",
+      "primary_color": [
+        224,
+        65,
+        24
+      ],
+      "created_at": "2026-12-07T04:11:53.866Z",
+      "hoist": false,
+      "mentionable": false,
+      "position": 5,
+      "permissions": [],
+      "managed": false,
+      "member_ids": [],
+      "icon": "assets/guilds/roleicon_1579349710433681450.png"
+    },
     "1533809669900992562": {
       "id": "1533809669900992562",
       "guild_id": "1533809669900992562",
@@ -912,7 +1513,9 @@
         "view_channel"
       ],
       "managed": true,
-      "member_ids": [],
+      "member_ids": [
+        "1117030742338318346"
+      ],
       "icon": "assets/guilds/roleicon_1533811094949466122.png",
       "secondary_color": [
         208,
@@ -938,7 +1541,10 @@
       "position": 36,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1307986077658648577",
+        "939585525713633281"
+      ],
       "icon": "assets/guilds/roleicon_1537969788721168525.png",
       "secondary_color": [
         255,
@@ -963,7 +1569,13 @@
         "administrator"
       ],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": null
     },
     "1537977460237533266": {
@@ -983,7 +1595,10 @@
         "moderate_members"
       ],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": "assets/guilds/roleicon_1537977460237533266.png"
     },
     "1544128438028468274": {
@@ -1001,7 +1616,14 @@
       "position": 18,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": null
     },
     "1544128502440263790": {
@@ -1019,7 +1641,13 @@
       "position": 19,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "998997092540366869"
+      ],
       "icon": null
     },
     "1544128589266559016": {
@@ -1037,7 +1665,12 @@
       "position": 20,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723"
+      ],
       "icon": null
     },
     "1544128640382406777": {
@@ -1055,7 +1688,11 @@
       "position": 21,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1307986077658648577",
+        "836963172513480723"
+      ],
       "icon": null
     },
     "1544128677325971636": {
@@ -1109,7 +1746,14 @@
       "position": 11,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": "assets/guilds/roleicon_1545262926909153370.png"
     },
     "1550328225828438098": {
@@ -1287,7 +1931,11 @@
       "position": 43,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "836963172513480723"
+      ],
       "icon": null
     },
     "1561756898200522863": {
@@ -1341,7 +1989,9 @@
       "position": 10,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "939585525713633281"
+      ],
       "icon": "assets/guilds/roleicon_1563678404392521759.png"
     },
     "1563946124509712476": {
@@ -1560,7 +2210,13 @@
       "position": 17,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": null
     },
     "1574415055804436561": {
@@ -1578,7 +2234,13 @@
       "position": 16,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1117030742338318346",
+        "1307986077658648577",
+        "836963172513480723",
+        "939585525713633281",
+        "998997092540366869"
+      ],
       "icon": null
     },
     "1574449814207336600": {
@@ -1596,7 +2258,9 @@
       "position": 15,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "939585525713633281"
+      ],
       "icon": null
     },
     "1575840798623273090": {
@@ -1632,7 +2296,10 @@
       "position": 27,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "939585525713633281"
+      ],
       "icon": "assets/guilds/roleicon_1576604540466106478.png",
       "secondary_color": [
         113,
@@ -1696,7 +2363,11 @@
       "position": 26,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "836963172513480723",
+        "939585525713633281"
+      ],
       "icon": "assets/guilds/roleicon_1576605186896433252.png",
       "secondary_color": [
         183,
@@ -1742,7 +2413,11 @@
       "position": 37,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "1049816501567373383",
+        "1117030742338318346",
+        "836963172513480723"
+      ],
       "icon": "assets/guilds/roleicon_1577945905561206864.png",
       "secondary_color": [
         255,
@@ -1765,7 +2440,9 @@
       "position": 34,
       "permissions": [],
       "managed": false,
-      "member_ids": [],
+      "member_ids": [
+        "939585525713633281"
+      ],
       "icon": "assets/guilds/roleicon_1578035553763467394.png"
     },
     "1579233167326449806": {
@@ -1999,6 +2676,40 @@
     }
   },
   "users": {
+    "1049816501567373383": {
+      "id": "1049816501567373383",
+      "name": "mattjzmes",
+      "created_at": "2022-12-06T22:35:58.621Z",
+      "bot": false,
+      "avatar": "assets/user/avatar_1049816501567373383.png",
+      "banner": "assets/user/banner_1049816501567373383.png",
+      "guild_profiles": {
+        "1568530996461314158": {
+          "nickname": null,
+          "joined_at": "2026-11-07T07:42:11.857Z",
+          "role_ids": [
+            "1575364457973030912",
+            "1575368125241888839"
+          ]
+        },
+        "1533809669900992562": {
+          "nickname": null,
+          "joined_at": "2026-08-03T12:12:02.126Z",
+          "role_ids": [
+            "1544128438028468274",
+            "1544128502440263790",
+            "1544128589266559016",
+            "1544128640382406777",
+            "1545262926909153370",
+            "1561417899925573712",
+            "1576604540466106478",
+            "1576605186896433252",
+            "1577945905561206864"
+          ]
+        }
+      },
+      "display_name": "matt james"
+    },
     "939585525713633281": {
       "id": "939585525713633281",
       "name": "fear_shawngng",
@@ -2006,7 +2717,26 @@
       "bot": false,
       "avatar": "assets/user/avatar_939585525713633281.png",
       "banner": null,
-      "guild_profiles": {},
+      "guild_profiles": {
+        "1533809669900992562": {
+          "nickname": null,
+          "joined_at": "2026-11-28T13:13:17.724Z",
+          "role_ids": [
+            "1537969788721168525",
+            "1537974333232914553",
+            "1537977460237533266",
+            "1544128438028468274",
+            "1545262926909153370",
+            "1563678404392521759",
+            "1574414849901989948",
+            "1574415055804436561",
+            "1574449814207336600",
+            "1576604540466106478",
+            "1576605186896433252",
+            "1578035553763467394"
+          ]
+        }
+      },
       "display_name": "Shawn速度"
     },
     "1117030742338318346": {
@@ -2015,19 +2745,26 @@
       "created_at": "2023-06-10T10:01:22.401Z",
       "bot": false,
       "avatar": "assets/user/avatar_1117030742338318346.png",
-      "banner": null,
-      "guild_profiles": {},
+      "banner": "assets/user/banner_1117030742338318346.png",
+      "guild_profiles": {
+        "1533809669900992562": {
+          "nickname": "Yash",
+          "joined_at": "2026-11-03T03:20:03.002Z",
+          "role_ids": [
+            "1533811094949466122",
+            "1537974333232914553",
+            "1544128438028468274",
+            "1544128502440263790",
+            "1544128589266559016",
+            "1545262926909153370",
+            "1561417899925573712",
+            "1574414849901989948",
+            "1574415055804436561",
+            "1577945905561206864"
+          ]
+        }
+      },
       "display_name": "gr"
-    },
-    "1049816501567373383": {
-      "id": "1049816501567373383",
-      "name": "mattjzmes",
-      "created_at": "2022-12-06T22:35:58.621Z",
-      "bot": false,
-      "avatar": "assets/user/avatar_1049816501567373383.png",
-      "banner": null,
-      "guild_profiles": {},
-      "display_name": "matt james"
     },
     "836963172513480723": {
       "id": "836963172513480723",
@@ -2035,8 +2772,26 @@
       "created_at": "2021-04-28T13:52:50.351Z",
       "bot": false,
       "avatar": "assets/user/avatar_836963172513480723.png",
-      "banner": null,
-      "guild_profiles": {},
+      "banner": "assets/user/banner_836963172513480723.png",
+      "guild_profiles": {
+        "1533809669900992562": {
+          "nickname": "Chirag",
+          "joined_at": "2026-10-31T19:00:40.481Z",
+          "role_ids": [
+            "1537974333232914553",
+            "1544128438028468274",
+            "1544128502440263790",
+            "1544128589266559016",
+            "1544128640382406777",
+            "1545262926909153370",
+            "1561417899925573712",
+            "1574414849901989948",
+            "1574415055804436561",
+            "1576605186896433252",
+            "1577945905561206864"
+          ]
+        }
+      },
       "display_name": "Intol"
     },
     "1307986077658648577": {
@@ -2046,7 +2801,23 @@
       "bot": false,
       "avatar": "assets/user/avatar_1307986077658648577.png",
       "banner": null,
-      "guild_profiles": {},
+      "guild_profiles": {
+        "1533809669900992562": {
+          "nickname": "Secret",
+          "joined_at": "2026-10-11T20:06:17.657Z",
+          "role_ids": [
+            "1537969788721168525",
+            "1537974333232914553",
+            "1544128438028468274",
+            "1544128502440263790",
+            "1544128589266559016",
+            "1544128640382406777",
+            "1545262926909153370",
+            "1574414849901989948",
+            "1574415055804436561"
+          ]
+        }
+      },
       "display_name": "SECRET"
     },
     "998997092540366869": {
@@ -2056,11 +2827,91 @@
       "bot": false,
       "avatar": "assets/user/avatar_998997092540366869.png",
       "banner": null,
-      "guild_profiles": {},
+      "guild_profiles": {
+        "1533809669900992562": {
+          "nickname": null,
+          "joined_at": "2026-10-11T20:08:38.561Z",
+          "role_ids": [
+            "1537974333232914553",
+            "1537977460237533266",
+            "1544128438028468274",
+            "1544128502440263790",
+            "1545262926909153370",
+            "1574414849901989948",
+            "1574415055804436561"
+          ]
+        }
+      },
       "display_name": "Jo"
     }
   },
   "assets": {
+    "assets/guilds/icon_1568530996461314158.png": {
+      "kind": "guild_icon",
+      "id": "1568530996461314158",
+      "url": "https://cdn.discordapp.com/icons/1568530996461314158/cc803d97381f68fdfe3bdccc2fb25053.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/guilds/roleicon_1575290283019731199.png": {
+      "kind": "role_icon",
+      "id": "1575290283019731199",
+      "url": "https://cdn.discordapp.com/role-icons/1575290283019731199/36a4b74da9d9d064e1ffa75c6845ecc5.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/guilds/roleicon_1575362777374261259.png": {
+      "kind": "role_icon",
+      "id": "1575362777374261259",
+      "url": "https://cdn.discordapp.com/role-icons/1575362777374261259/455564b98612772d01a8f2437c567b2e.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/guilds/roleicon_1575364457973030912.png": {
+      "kind": "role_icon",
+      "id": "1575364457973030912",
+      "url": "https://cdn.discordapp.com/role-icons/1575364457973030912/9aca3b94c7a8ece258f866863835dd7a.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/guilds/roleicon_1575368125241888839.png": {
+      "kind": "role_icon",
+      "id": "1575368125241888839",
+      "url": "https://cdn.discordapp.com/role-icons/1575368125241888839/bf9e3431691f0f5679b48e29b6043b44.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/guilds/roleicon_1579349710433681450.png": {
+      "kind": "role_icon",
+      "id": "1579349710433681450",
+      "url": "https://cdn.discordapp.com/role-icons/1579349710433681450/f995cea2e098fdfb958baa4b27d2289b.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1568530996461314158",
+      "channel_id": null,
+      "message_id": null
+    },
     "assets/guilds/icon_1533809669900992562.png": {
       "kind": "guild_icon",
       "id": "1533809669900992562",
@@ -2248,6 +3099,127 @@
       "channel_id": null,
       "message_id": null
     },
+    "assets/user/avatar_1049816501567373383.png": {
+      "kind": "avatar",
+      "id": "1049816501567373383",
+      "url": "https://cdn.discordapp.com/avatars/1049816501567373383/0fa15d7962f83bc012a63a0cd0870e0e.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1533809669900992562",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/user/banner_1049816501567373383.png": {
+      "kind": "user_banner",
+      "id": "1049816501567373383",
+      "url": "https://cdn.discordapp.com/banners/1049816501567373383/60848272694b7fda5926311078bc4eea.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1533809669900992562",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/messages/attachment_1585814434297684099.png": {
+      "kind": "attachment",
+      "id": "1585814434297684099",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585814434297684099/sdfhjkshjdf.png?ex=6b33a588&is=6b325408&hm=76af4b59898b9ab8a84485e75ff4e1de78fdc87202e2a7e762775d098e0799bb&",
+      "filename": "sdfhjkshjdf.png",
+      "content_type": "image/png",
+      "size": 2148073,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585814434763243670"
+    },
+    "assets/messages/attachment_1585815380058968184.png": {
+      "kind": "attachment",
+      "id": "1585815380058968184",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585815380058968184/Screenshot_2026-12-25_at_00.24.04.png?ex=6b33a669&is=6b3254e9&hm=4b2169e9c8f66327ae5be866fa1b741f7b94cd88ad7f9e7d62976f6b2b9b1fe3&",
+      "filename": "Screenshot_2026-12-25_at_00.24.04.png",
+      "content_type": "image/png",
+      "size": 227810,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585815380260036742"
+    },
+    "assets/messages/attachment_1585816190931042354.png": {
+      "kind": "attachment",
+      "id": "1585816190931042354",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816190931042354/Screenshot_2026-12-25_at_00.25.49.png?ex=6b33a72a&is=6b3255aa&hm=bcc07c12b0438f32fd05ea2ab72c474b22268164b0f8bd29201904f01516de40&",
+      "filename": "Screenshot_2026-12-25_at_00.25.49.png",
+      "content_type": "image/png",
+      "size": 180303,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816191232905287.png": {
+      "kind": "attachment",
+      "id": "1585816191232905287",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816191232905287/Screenshot_2026-12-25_at_00.26.31.png?ex=6b33a72b&is=6b3255ab&hm=3605337a2990eff9410ef0005e55a8cdaaec171c8443137e7d1eb0a6e0153402&",
+      "filename": "Screenshot_2026-12-25_at_00.26.31.png",
+      "content_type": "image/png",
+      "size": 186077,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816191581167658.png": {
+      "kind": "attachment",
+      "id": "1585816191581167658",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816191581167658/Screenshot_2026-12-25_at_00.26.42.png?ex=6b33a72b&is=6b3255ab&hm=a8d32efe32c4e418a24f9a9dd7aa7609c7fcbefb35fd243baab3b3d7048e62cc&",
+      "filename": "Screenshot_2026-12-25_at_00.26.42.png",
+      "content_type": "image/png",
+      "size": 159910,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816192201785344.png": {
+      "kind": "attachment",
+      "id": "1585816192201785344",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816192201785344/Screenshot_2026-12-25_at_00.26.51.png?ex=6b33a72b&is=6b3255ab&hm=3bd2c17f89c49d93c7ed413e185acc85ec83287f85158e43d2857e356a01a273&",
+      "filename": "Screenshot_2026-12-25_at_00.26.51.png",
+      "content_type": "image/png",
+      "size": 190641,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816192512299008.png": {
+      "kind": "attachment",
+      "id": "1585816192512299008",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816192512299008/Screenshot_2026-12-25_at_00.27.09.png?ex=6b33a72b&is=6b3255ab&hm=2046dc72c68cbc28efea3406c41f3b60089ce42b7eb20c3032286b9fc27959ee&",
+      "filename": "Screenshot_2026-12-25_at_00.27.09.png",
+      "content_type": "image/png",
+      "size": 188786,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816193053368400.png": {
+      "kind": "attachment",
+      "id": "1585816193053368400",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816193053368400/Screenshot_2026-12-25_at_00.27.20.png?ex=6b33a72b&is=6b3255ab&hm=6ee9d3c9861215fa8748095efd9abd30555a91eebd56f1934350f5ba85881199&",
+      "filename": "Screenshot_2026-12-25_at_00.27.20.png",
+      "content_type": "image/png",
+      "size": 201728,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816193183514738"
+    },
+    "assets/messages/attachment_1585816637355860169.png": {
+      "kind": "attachment",
+      "id": "1585816637355860169",
+      "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816637355860169/Screenshot_2026-12-25_at_00.28.51.png?ex=6b33a795&is=6b325615&hm=937fe76ee2ad1847c31ac2793ac531acaf97ca21fb98041f45e65501e680f371&",
+      "filename": "Screenshot_2026-12-25_at_00.28.51.png",
+      "content_type": "image/png",
+      "size": 144338,
+      "guild_id": "1568530996461314158",
+      "channel_id": "1575360971344715887",
+      "message_id": "1585816637578154197"
+    },
     "assets/user/avatar_939585525713633281.png": {
       "kind": "avatar",
       "id": "939585525713633281",
@@ -2270,6 +3242,17 @@
       "channel_id": null,
       "message_id": null
     },
+    "assets/user/banner_1117030742338318346.png": {
+      "kind": "user_banner",
+      "id": "1117030742338318346",
+      "url": "https://cdn.discordapp.com/banners/1117030742338318346/d845ac3a9b1b2ffb730ff987b76cf1b3.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1533809669900992562",
+      "channel_id": null,
+      "message_id": null
+    },
     "assets/messages/attachment_1579283589424619694.png": {
       "kind": "attachment",
       "id": "1579283589424619694",
@@ -2281,10 +3264,21 @@
       "channel_id": "1579225158944686242",
       "message_id": "1579283589692923946"
     },
-    "assets/user/avatar_1049816501567373383.png": {
+    "assets/user/avatar_836963172513480723.png": {
       "kind": "avatar",
-      "id": "1049816501567373383",
-      "url": "https://cdn.discordapp.com/avatars/1049816501567373383/0fa15d7962f83bc012a63a0cd0870e0e.png?size=4096",
+      "id": "836963172513480723",
+      "url": "https://cdn.discordapp.com/avatars/836963172513480723/ddb76dc840b3d79cf9ed2b71371bb8cd.png?size=4096",
+      "filename": null,
+      "content_type": null,
+      "size": null,
+      "guild_id": "1533809669900992562",
+      "channel_id": null,
+      "message_id": null
+    },
+    "assets/user/banner_836963172513480723.png": {
+      "kind": "user_banner",
+      "id": "836963172513480723",
+      "url": "https://cdn.discordapp.com/banners/836963172513480723/19cd88172b2e7208dfb13463611fbdbb.png?size=4096",
       "filename": null,
       "content_type": null,
       "size": null,
@@ -2314,21 +3308,10 @@
       "channel_id": null,
       "message_id": null
     },
-    "assets/user/avatar_836963172513480723.png": {
-      "kind": "avatar",
-      "id": "836963172513480723",
-      "url": "https://cdn.discordapp.com/avatars/836963172513480723/ddb76dc840b3d79cf9ed2b71371bb8cd.png?size=4096",
-      "filename": null,
-      "content_type": null,
-      "size": null,
-      "guild_id": "1533809669900992562",
-      "channel_id": null,
-      "message_id": null
-    },
     "assets/messages/attachment_1580858126167449711.mp4": {
       "kind": "attachment",
       "id": "1580858126167449711",
-      "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b3369dc&is=6b32185c&hm=54b50636ed9d95f4b8c02449ce4b2d7cf62f9bd3c4f5d068b38e69e4aa3ba59c&",
+      "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b34129c&is=6b32c11c&hm=c525231dae0d848fff9053d8e722d851d1e01af9991794bbf9f0b6e270d3d701&",
       "filename": "altare-sandboxes.mp4",
       "content_type": "video/mp4",
       "size": 3217879,
@@ -2347,17 +3330,6 @@
       "channel_id": "1579225158944686242",
       "message_id": "1581284109802537000"
     },
-    "assets/messages/attachment_1584624967675285524.mp4": {
-      "kind": "attachment",
-      "id": "1584624967675285524",
-      "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b334641&is=6b31f4c1&hm=288f461ac9c6043531c7a587bed4ed6ea9f1565b3166bad8e4a1a6eab2580454&",
-      "filename": "Kit-Paw-Promise.mp4",
-      "content_type": "video/mp4",
-      "size": 14262826,
-      "guild_id": "1533809669900992562",
-      "channel_id": "1579225158944686242",
-      "message_id": "1584624968791105679"
-    },
     "assets/user/avatar_998997092540366869.png": {
       "kind": "avatar",
       "id": "998997092540366869",
@@ -2369,10 +3341,21 @@
       "channel_id": null,
       "message_id": null
     },
+    "assets/messages/attachment_1584624967675285524.mp4": {
+      "kind": "attachment",
+      "id": "1584624967675285524",
+      "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b33ef01&is=6b329d81&hm=348a082f89d097e5f0f3d64f4e1681a0c5c9068679fdc22b30f29ce0a97910e5&",
+      "filename": "Kit-Paw-Promise.mp4",
+      "content_type": "video/mp4",
+      "size": 14262826,
+      "guild_id": "1533809669900992562",
+      "channel_id": "1579225158944686242",
+      "message_id": "1584624968791105679"
+    },
     "assets/messages/attachment_1579405714974052413.png": {
       "kind": "attachment",
       "id": "1579405714974052413",
-      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b336732&is=6b3215b2&hm=d2aa73a192ccd1d219df07e9660d5d2443eb57ede7442b1c2d73146bdb6307ed&",
+      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b340ff2&is=6b32be72&hm=d4a5bdd71718d2ff0e693f4a935eaff3b3cc132ad81cda811cd63e10057fa878&",
       "filename": "Screenshot_20261207-071334.png",
       "content_type": "image/png",
       "size": 20933,
@@ -2383,7 +3366,7 @@
     "assets/messages/attachment_1579405715246678026.png": {
       "kind": "attachment",
       "id": "1579405715246678026",
-      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b336732&is=6b3215b2&hm=b0627d8db6e64c44b809b308f21f86906348c3d069dec6d632010546aadfcdb3&",
+      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b340ff2&is=6b32be72&hm=7382b7cc4eca03928152e89fc120f4e2c80538b3b894d93b61be359750a99a60&",
       "filename": "Screenshot_20261207-132115.png",
       "content_type": "image/png",
       "size": 54795,
@@ -2394,7 +3377,7 @@
     "assets/messages/attachment_1580688442403061790.png": {
       "kind": "attachment",
       "id": "1580688442403061790",
-      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b337494&is=6b322314&hm=9543747a9ffef8e049e36b3f0f53563773cadf9c43283bcbd84a6561b226da68&",
+      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b341d54&is=6b32cbd4&hm=a82a875c464fd1b8e34b179c5bdc2d6c092132f9ac1d646ed4d2883055991c47&",
       "filename": "Untitled-design--900---450_2.png",
       "content_type": "image/webp",
       "size": 119234,
@@ -2405,7 +3388,7 @@
     "assets/messages/attachment_1583558861040652359.mp4": {
       "kind": "attachment",
       "id": "1583558861040652359",
-      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b3359dd&is=6b32085d&hm=2b693be9ed9400f0d44eee7b991078f8be0caef9d1c39a3910374f271cdb8dff&",
+      "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b34029d&is=6b32b11d&hm=8c62925fb13813b39a18f684c05f6a5448af2bc380cde60bda13f66595ad0042&",
       "filename": "VID_20261217_215035_164_bsl.mp4",
       "content_type": "video/mp4",
       "size": 64933658,
@@ -2434,53 +3417,629 @@
       "guild_id": "1533809669900992562",
       "channel_id": "1579225160374816870",
       "message_id": "1584364575229485176"
-    },
-    "assets/messages/attachment_1572515027036930158.png": {
-      "kind": "attachment",
-      "id": "1572515027036930158",
-      "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572515027036930158/q_13.png?ex=6b33623e&is=6b3210be&hm=da93687e4ba75ae1f3243a1141c1cd32a7d9ba52406389611af0eda6dd9dda31&",
-      "filename": "q_13.png",
-      "content_type": "image/png",
-      "size": 83024,
-      "guild_id": "1533809669900992562",
-      "channel_id": "1537969616008118363",
-      "message_id": "1572515027221483591"
-    },
-    "assets/messages/attachment_1572515933958967376.png": {
-      "kind": "attachment",
-      "id": "1572515933958967376",
-      "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572515933958967376/q_15.png?ex=6b336316&is=6b321196&hm=a86dec2f28c7b8455ee4c61afbbccfa3c1d2b7b66f18f90c655644f349f5f3c1&",
-      "filename": "q_15.png",
-      "content_type": "image/png",
-      "size": 56887,
-      "guild_id": "1533809669900992562",
-      "channel_id": "1537969616008118363",
-      "message_id": "1572515934197915678"
-    },
-    "assets/messages/attachment_1572516349031481436.png": {
-      "kind": "attachment",
-      "id": "1572516349031481436",
-      "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572516349031481436/q_16.png?ex=6b336379&is=6b3211f9&hm=54ae3e214a6d86d23f1f9185834b7af11fa5c81c988b18f8eedb2a0b60d60419&",
-      "filename": "q_16.png",
-      "content_type": "image/png",
-      "size": 47391,
-      "guild_id": "1533809669900992562",
-      "channel_id": "1537969616008118363",
-      "message_id": "1572516349274497045"
-    },
-    "assets/messages/attachment_1572516848510050324.png": {
-      "kind": "attachment",
-      "id": "1572516848510050324",
-      "url": "https://cdn.discordapp.com/attachments/1533809736603009075/1572516848510050324/q_15.png?ex=6b3363f0&is=6b321270&hm=a049f8b1e12b488380ed96e0a99a9127718aaac49750da3fe228c0d14fabf8b3&",
-      "filename": "q_15.png",
-      "content_type": "image/png",
-      "size": 56887,
-      "guild_id": "1533809669900992562",
-      "channel_id": "1533809736603009075",
-      "message_id": "1572516848736407673"
     }
   },
   "archived_channels": {
+    "1579737775295561759": {
+      "channel_id": "1579737775295561759",
+      "guild_id": "1568530996461314158",
+      "message_count": 1,
+      "messages": [
+        {
+          "id": "1579738566836224072",
+          "channel_id": "1579737775295561759",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-08T05:57:04.457Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "Heliactyl Next 21.2.385 will serve as the final version of Heliactyl Next\n\nI believe we will make it open source at some point in the next few days for anyone who would like to use it, it will be the complete version that Altare runs, with some Altare specific features stripped out (ex. databases and AI)",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 17
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍏",
+                "animated": false
+              },
+              "count": 8
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🕊️",
+                "animated": false
+              },
+              "count": 9
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍅",
+                "animated": false
+              },
+              "count": 6
+            },
+            {
+              "emoji": {
+                "id": "1274349997839749160",
+                "name": "bee_spin",
+                "animated": true
+              },
+              "count": 4,
+              "burst_count": 4
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇼",
+                "animated": false
+              },
+              "count": 8
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "😱",
+                "animated": false
+              },
+              "count": 2
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        }
+      ]
+    },
+    "1575360971344715887": {
+      "channel_id": "1575360971344715887",
+      "guild_id": "1568530996461314158",
+      "message_count": 6,
+      "messages": [
+        {
+          "id": "1579560965836374258",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-07T18:11:21.079Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "hello world",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "✅",
+                "animated": false
+              },
+              "count": 18
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🔥",
+                "animated": false
+              },
+              "count": 6
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇼",
+                "animated": false
+              },
+              "count": 4
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "👑",
+                "animated": false
+              },
+              "count": 3
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "👮‍♀️",
+                "animated": false
+              },
+              "count": 4
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇹🇼",
+                "animated": false
+              },
+              "count": 2
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇵🇭",
+                "animated": false
+              },
+              "count": 1,
+              "burst_count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍅",
+                "animated": false
+              },
+              "count": 2
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇪🇬",
+                "animated": false
+              },
+              "count": 3
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇱",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇦",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇲",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "Ⓜ️",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇾",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇮🇳",
+                "animated": false
+              },
+              "count": 2
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🇧🇷",
+                "animated": false
+              },
+              "count": 1
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        },
+        {
+          "id": "1585814434763243670",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-25T00:20:24.255Z",
+          "edited_at": "2026-12-25T00:30:07.693Z",
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "Merry Christmas, here's our gift to you all: Meet Origin Argo, Relic's first AI model\n\nArgo is strongest at agentic performance, tool use, and computer use. It does well on long-running tasks with a 1M token context window, can delegate tasks to subagents running in parallel, and is trained to use computer interfaces reliably, especially when used in the Origin app\n\nWhile we don't have a table of benchmarks to share yet, Argo achieves 60.2% on Terminal-Bench 4.1 and matches or exceeds models like Kimi K3.1 Pro and Gemini Helium on most benchmarks (take this with a grain of salt, try it yourself), at a much smaller size. Argo is a compact 357B parameter model with 23B active. It performs at an average of 160 tok/s on NVIDIA GPUs\n\nFor the hardest and most difficult tasks, we also include an Ultra level of reasoning, which allows the model to run for days on end if needed, and it can use an unlimited number of subagents",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [
+            {
+              "id": "1585814434297684099",
+              "filename": "sdfhjkshjdf.png",
+              "content_type": "image/png",
+              "size": 2148073,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585814434297684099/sdfhjkshjdf.png?ex=6b33a588&is=6b325408&hm=76af4b59898b9ab8a84485e75ff4e1de78fdc87202e2a7e762775d098e0799bb&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585814434297684099/sdfhjkshjdf.png?ex=6b33a588&is=6b325408&hm=76af4b59898b9ab8a84485e75ff4e1de78fdc87202e2a7e762775d098e0799bb&",
+              "path": "assets/messages/attachment_1585814434297684099.png",
+              "width": 2096,
+              "height": 1184
+            }
+          ],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 3
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "👍",
+                "animated": false
+              },
+              "count": 1
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        },
+        {
+          "id": "1585815380260036742",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-25T00:24:09.679Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "-\n\nIn the coming days, the Origin app will become a public beta and you'll all be able to try out our new app and model\n\nThere are several modes such as Origin Bots and many, many features within the app. It's forked from T3 Code with a custom harness and UI and top",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [
+            {
+              "id": "1585815380058968184",
+              "filename": "Screenshot_2026-12-25_at_00.24.04.png",
+              "content_type": "image/png",
+              "size": 227810,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585815380058968184/Screenshot_2026-12-25_at_00.24.04.png?ex=6b33a669&is=6b3254e9&hm=4b2169e9c8f66327ae5be866fa1b741f7b94cd88ad7f9e7d62976f6b2b9b1fe3&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585815380058968184/Screenshot_2026-12-25_at_00.24.04.png?ex=6b33a669&is=6b3254e9&hm=4b2169e9c8f66327ae5be866fa1b741f7b94cd88ad7f9e7d62976f6b2b9b1fe3&",
+              "path": "assets/messages/attachment_1585815380058968184.png",
+              "width": 1855,
+              "height": 1154,
+              "title": "Screenshot 2026-12-25 at 00.24.04"
+            }
+          ],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 4
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍏",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🫃",
+                "animated": false
+              },
+              "count": 1
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        },
+        {
+          "id": "1585816193183514738",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-25T00:27:23.495Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "-\n\nOrigin Argo is also excellent at UI and design work. We've trained it heavily on UI/UX and bundled it with a design skill that makes exceptional UI\n\nArgo built the new UI used in the Origin app, and it's also built the upcoming new UI for Altare and Patchwork, and also the entire Matador app (another upcoming platform). Here's some examples from the Matador app",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [
+            {
+              "id": "1585816190931042354",
+              "filename": "Screenshot_2026-12-25_at_00.25.49.png",
+              "content_type": "image/png",
+              "size": 180303,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816190931042354/Screenshot_2026-12-25_at_00.25.49.png?ex=6b33a72a&is=6b3255aa&hm=bcc07c12b0438f32fd05ea2ab72c474b22268164b0f8bd29201904f01516de40&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816190931042354/Screenshot_2026-12-25_at_00.25.49.png?ex=6b33a72a&is=6b3255aa&hm=bcc07c12b0438f32fd05ea2ab72c474b22268164b0f8bd29201904f01516de40&",
+              "path": "assets/messages/attachment_1585816190931042354.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.25.49"
+            },
+            {
+              "id": "1585816191232905287",
+              "filename": "Screenshot_2026-12-25_at_00.26.31.png",
+              "content_type": "image/png",
+              "size": 186077,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816191232905287/Screenshot_2026-12-25_at_00.26.31.png?ex=6b33a72b&is=6b3255ab&hm=3605337a2990eff9410ef0005e55a8cdaaec171c8443137e7d1eb0a6e0153402&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816191232905287/Screenshot_2026-12-25_at_00.26.31.png?ex=6b33a72b&is=6b3255ab&hm=3605337a2990eff9410ef0005e55a8cdaaec171c8443137e7d1eb0a6e0153402&",
+              "path": "assets/messages/attachment_1585816191232905287.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.26.31"
+            },
+            {
+              "id": "1585816191581167658",
+              "filename": "Screenshot_2026-12-25_at_00.26.42.png",
+              "content_type": "image/png",
+              "size": 159910,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816191581167658/Screenshot_2026-12-25_at_00.26.42.png?ex=6b33a72b&is=6b3255ab&hm=a8d32efe32c4e418a24f9a9dd7aa7609c7fcbefb35fd243baab3b3d7048e62cc&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816191581167658/Screenshot_2026-12-25_at_00.26.42.png?ex=6b33a72b&is=6b3255ab&hm=a8d32efe32c4e418a24f9a9dd7aa7609c7fcbefb35fd243baab3b3d7048e62cc&",
+              "path": "assets/messages/attachment_1585816191581167658.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.26.42"
+            },
+            {
+              "id": "1585816192201785344",
+              "filename": "Screenshot_2026-12-25_at_00.26.51.png",
+              "content_type": "image/png",
+              "size": 190641,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816192201785344/Screenshot_2026-12-25_at_00.26.51.png?ex=6b33a72b&is=6b3255ab&hm=3bd2c17f89c49d93c7ed413e185acc85ec83287f85158e43d2857e356a01a273&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816192201785344/Screenshot_2026-12-25_at_00.26.51.png?ex=6b33a72b&is=6b3255ab&hm=3bd2c17f89c49d93c7ed413e185acc85ec83287f85158e43d2857e356a01a273&",
+              "path": "assets/messages/attachment_1585816192201785344.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.26.51"
+            },
+            {
+              "id": "1585816192512299008",
+              "filename": "Screenshot_2026-12-25_at_00.27.09.png",
+              "content_type": "image/png",
+              "size": 188786,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816192512299008/Screenshot_2026-12-25_at_00.27.09.png?ex=6b33a72b&is=6b3255ab&hm=2046dc72c68cbc28efea3406c41f3b60089ce42b7eb20c3032286b9fc27959ee&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816192512299008/Screenshot_2026-12-25_at_00.27.09.png?ex=6b33a72b&is=6b3255ab&hm=2046dc72c68cbc28efea3406c41f3b60089ce42b7eb20c3032286b9fc27959ee&",
+              "path": "assets/messages/attachment_1585816192512299008.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.27.09"
+            },
+            {
+              "id": "1585816193053368400",
+              "filename": "Screenshot_2026-12-25_at_00.27.20.png",
+              "content_type": "image/png",
+              "size": 201728,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816193053368400/Screenshot_2026-12-25_at_00.27.20.png?ex=6b33a72b&is=6b3255ab&hm=6ee9d3c9861215fa8748095efd9abd30555a91eebd56f1934350f5ba85881199&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816193053368400/Screenshot_2026-12-25_at_00.27.20.png?ex=6b33a72b&is=6b3255ab&hm=6ee9d3c9861215fa8748095efd9abd30555a91eebd56f1934350f5ba85881199&",
+              "path": "assets/messages/attachment_1585816193053368400.png",
+              "width": 1392,
+              "height": 932,
+              "title": "Screenshot 2026-12-25 at 00.27.20"
+            }
+          ],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "🔥",
+                "animated": false
+              },
+              "count": 5
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 1
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        },
+        {
+          "id": "1585816329007538198",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-25T00:27:55.878Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "@everyone",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": true,
+            "here": false
+          },
+          "attachments": [],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "🔥",
+                "animated": false
+              },
+              "count": 10
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 2
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        },
+        {
+          "id": "1585816637578154197",
+          "channel_id": "1575360971344715887",
+          "guild_id": "1568530996461314158",
+          "author_id": "1049816501567373383",
+          "created_at": "2026-12-25T00:29:09.447Z",
+          "edited_at": null,
+          "type": "default",
+          "pinned": false,
+          "tts": false,
+          "content": "The upcoming Relic website was also designed in one go by Origin Argo",
+          "mentions": {
+            "users": [],
+            "roles": [],
+            "channels": [],
+            "everyone": false,
+            "here": false
+          },
+          "attachments": [
+            {
+              "id": "1585816637355860169",
+              "filename": "Screenshot_2026-12-25_at_00.28.51.png",
+              "content_type": "image/png",
+              "size": 144338,
+              "url": "https://cdn.discordapp.com/attachments/1575360971344715887/1585816637355860169/Screenshot_2026-12-25_at_00.28.51.png?ex=6b33a795&is=6b325615&hm=937fe76ee2ad1847c31ac2793ac531acaf97ca21fb98041f45e65501e680f371&",
+              "proxy_url": "https://media.discordapp.net/attachments/1575360971344715887/1585816637355860169/Screenshot_2026-12-25_at_00.28.51.png?ex=6b33a795&is=6b325615&hm=937fe76ee2ad1847c31ac2793ac531acaf97ca21fb98041f45e65501e680f371&",
+              "path": "assets/messages/attachment_1585816637355860169.png",
+              "width": 1160,
+              "height": 923,
+              "title": "Screenshot 2026-12-25 at 00.28.51"
+            }
+          ],
+          "embeds": [],
+          "stickers": [],
+          "reactions": [
+            {
+              "emoji": {
+                "id": null,
+                "name": "😯",
+                "animated": false
+              },
+              "count": 7
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🔥",
+                "animated": false
+              },
+              "count": 5
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍎",
+                "animated": false
+              },
+              "count": 3
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "🍏",
+                "animated": false
+              },
+              "count": 1
+            },
+            {
+              "emoji": {
+                "id": null,
+                "name": "💀",
+                "animated": false
+              },
+              "count": 1
+            }
+          ],
+          "components": [],
+          "flags": [],
+          "reference": null
+        }
+      ]
+    },
     "1579225158944686242": {
       "channel_id": "1579225158944686242",
       "guild_id": "1533809669900992562",
@@ -2759,6 +4318,22 @@
             "channel_id": "1579225158944686242",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1580289246294450296",
+            "channel_id": "1579225158944686242",
+            "guild_id": null,
+            "author_id": "836963172513480723",
+            "author_name": "intolagent",
+            "created_at": "2026-12-09T18:25:16.671Z",
+            "edited_at": null,
+            "type": "default",
+            "content": "## <:altare:1545819233437487184>  Mobile Verification is Now Live! (Android & iOS)\n\nOur new mobile verification system is officially live for both **iOS and Android**. Over the past few days, we've reviewed your bug reports, resolved reported issues, and improved the verification experience to make it as seamless as possible.\n\nIf you haven't linked your account yet, head over to [Mobile Verification](https://console.altare.gg/verify-phone) and complete the process. This helps us eliminate bots and alternate accounts while maintaining a fair platform for everyone.\n\n**A few important things to note:**\n\n- Both iOS and Android applications are safe to install. You are welcome to perform independent security checks if you have any concerns.\n- Android users must manually update their application one last time by clicking **Check for Updates**. Future updates will be handled automatically.\n- If you encounter any bugs or need assistance with verification, please raise a support ticket.\n\nThank you to everyone who reported bugs and helped us improve the verification system over the past few days. <@&1574414849901989948>",
+            "attachments": [],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         },
         {
@@ -2785,8 +4360,8 @@
               "filename": "altare-sandboxes.mp4",
               "content_type": "video/mp4",
               "size": 3217879,
-              "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b3369dc&is=6b32185c&hm=54b50636ed9d95f4b8c02449ce4b2d7cf62f9bd3c4f5d068b38e69e4aa3ba59c&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b3369dc&is=6b32185c&hm=54b50636ed9d95f4b8c02449ce4b2d7cf62f9bd3c4f5d068b38e69e4aa3ba59c&",
+              "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b34129c&is=6b32c11c&hm=c525231dae0d848fff9053d8e722d851d1e01af9991794bbf9f0b6e270d3d701&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225158944686242/1580858126167449711/altare-sandboxes.mp4?ex=6b34129c&is=6b32c11c&hm=c525231dae0d848fff9053d8e722d851d1e01af9991794bbf9f0b6e270d3d701&",
               "path": "assets/messages/attachment_1580858126167449711.mp4",
               "width": 1920,
               "height": 1080,
@@ -3190,6 +4765,29 @@
             "channel_id": "1579225158944686242",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1584220233751859301",
+            "channel_id": "1579225158944686242",
+            "guild_id": null,
+            "author_id": "1117030742338318346",
+            "author_name": "gr.eeee",
+            "created_at": "2026-12-20T14:45:37.115Z",
+            "edited_at": null,
+            "type": "default",
+            "content": "# Altare Staff Applications Are Open @everyone\n\nWe are looking for people to join the Altare team and help our customers.\n\n**Open roles**\n- **Support:** Answer tickets about servers, plans and accounts.\n- **Technical support:** Solve harder tickets like crashes, plugins and networking.\n- **Discord moderator:** Keep this server helpful and safe.\n- **Abuse review:** Check reports, suspensions and appeals.\n\n**Before you apply**\n- Have your Discord ID ready. The form shows you how to find it.\n- Use an email you check often. We send the result there.\n- Answer the example tickets in your own words.\n- No experience is fine, just be honest about it.\n\n**Apply here**\nhttps://forms.altare.global\n\nPlease send only one application. We read every one ourselves and will email you with the result.\n\nAltare will never ask you for a password or a payment to join the team.",
+            "attachments": [],
+            "embeds": [
+              {
+                "type": "link",
+                "title": "Join the Altare team",
+                "description": "Apply to join the Altare staff team.",
+                "url": "https://forms.altare.global/"
+              }
+            ],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         },
         {
@@ -3216,8 +4814,8 @@
               "filename": "Kit-Paw-Promise.mp4",
               "content_type": "video/mp4",
               "size": 14262826,
-              "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b334641&is=6b31f4c1&hm=288f461ac9c6043531c7a587bed4ed6ea9f1565b3166bad8e4a1a6eab2580454&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b334641&is=6b31f4c1&hm=288f461ac9c6043531c7a587bed4ed6ea9f1565b3166bad8e4a1a6eab2580454&",
+              "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b33ef01&is=6b329d81&hm=348a082f89d097e5f0f3d64f4e1681a0c5c9068679fdc22b30f29ce0a97910e5&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b33ef01&is=6b329d81&hm=348a082f89d097e5f0f3d64f4e1681a0c5c9068679fdc22b30f29ce0a97910e5&",
               "path": "assets/messages/attachment_1584624967675285524.mp4",
               "width": 1920,
               "height": 1080,
@@ -3323,6 +4921,31 @@
             "channel_id": "1579225158944686242",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1584624968791105679",
+            "channel_id": "1579225158944686242",
+            "guild_id": null,
+            "author_id": "836963172513480723",
+            "author_name": "intolagent",
+            "created_at": "2026-12-21T17:33:53.468Z",
+            "edited_at": null,
+            "type": "default",
+            "content": "## <:kit:1584619093514911836> Paw Promise...",
+            "attachments": [
+              {
+                "id": "1584624967675285524",
+                "filename": "Kit-Paw-Promise.mp4",
+                "content_type": "video/mp4",
+                "size": 14262826,
+                "url": "https://cdn.discordapp.com/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b33ef01&is=6b329d81&hm=348a082f89d097e5f0f3d64f4e1681a0c5c9068679fdc22b30f29ce0a97910e5&",
+                "proxy_url": "https://media.discordapp.net/attachments/1579225158944686242/1584624967675285524/Kit-Paw-Promise.mp4?ex=6b33ef01&is=6b329d81&hm=348a082f89d097e5f0f3d64f4e1681a0c5c9068679fdc22b30f29ce0a97910e5&"
+              }
+            ],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         },
         {
@@ -3667,6 +5290,24 @@
             "channel_id": "1579225158944686242",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1585742131576840335",
+            "channel_id": "1579225158944686242",
+            "guild_id": null,
+            "author_id": "836963172513480723",
+            "author_name": "intolagent",
+            "created_at": "2026-12-24T19:33:05.832Z",
+            "edited_at": "2026-12-24T19:35:22.672Z",
+            "type": "default",
+            "content": "# 🎄 Happy Holidays! @everyone \n\nMerry Christmas, everyone! Thank you for building with us this year. \n\nOur **Holiday Sale is live with 10% off all products!** <:bolts:1572517317970235452>  This is our last sale of the year, and this discount won't be back. If you've been thinking about switching to a paid plan for more resources and app slots, now's a good time. This sale also applies to [Altare AI](https://platform.tryaltare.ai) platform.\n\nKit has also picked **2,027 of our most active users** to receive **48 hours of Altare+ for free!** Check your inbox to see if you're one of the lucky ones. <a:red_gift:1433766250890395743> \n\n- [Visit the Console](https://console.altare.gg/)\nEnjoy the holidays, everyone!",
+            "attachments": [],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": [
+              "suppress_embeds"
+            ]
           }
         },
         {
@@ -3986,7 +5627,7 @@
                 "name": "✅",
                 "animated": false
               },
-              "count": 32
+              "count": 35
             }
           ],
           "components": [],
@@ -3996,6 +5637,22 @@
             "channel_id": "1579225158944686242",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1586936226630336715",
+            "channel_id": "1579225158944686242",
+            "guild_id": null,
+            "author_id": "1049816501567373383",
+            "author_name": "mattjzmes",
+            "created_at": "2026-12-28T02:38:00.278Z",
+            "edited_at": null,
+            "type": "default",
+            "content": "apologies for the bugs with connecting",
+            "attachments": [],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         }
       ]
@@ -4253,8 +5910,8 @@
               "filename": "Screenshot_20261207-071334.png",
               "content_type": "image/png",
               "size": 20933,
-              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b336732&is=6b3215b2&hm=d2aa73a192ccd1d219df07e9660d5d2443eb57ede7442b1c2d73146bdb6307ed&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b336732&is=6b3215b2&hm=d2aa73a192ccd1d219df07e9660d5d2443eb57ede7442b1c2d73146bdb6307ed&",
+              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b340ff2&is=6b32be72&hm=d4a5bdd71718d2ff0e693f4a935eaff3b3cc132ad81cda811cd63e10057fa878&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1579405714974052413/Screenshot_20261207-071334.png?ex=6b340ff2&is=6b32be72&hm=d4a5bdd71718d2ff0e693f4a935eaff3b3cc132ad81cda811cd63e10057fa878&",
               "path": "assets/messages/attachment_1579405714974052413.png",
               "width": 1080,
               "height": 489
@@ -4264,8 +5921,8 @@
               "filename": "Screenshot_20261207-132115.png",
               "content_type": "image/png",
               "size": 54795,
-              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b336732&is=6b3215b2&hm=b0627d8db6e64c44b809b308f21f86906348c3d069dec6d632010546aadfcdb3&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b336732&is=6b3215b2&hm=b0627d8db6e64c44b809b308f21f86906348c3d069dec6d632010546aadfcdb3&",
+              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b340ff2&is=6b32be72&hm=7382b7cc4eca03928152e89fc120f4e2c80538b3b894d93b61be359750a99a60&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1579405715246678026/Screenshot_20261207-132115.png?ex=6b340ff2&is=6b32be72&hm=7382b7cc4eca03928152e89fc120f4e2c80538b3b894d93b61be359750a99a60&",
               "path": "assets/messages/attachment_1579405715246678026.png",
               "width": 1080,
               "height": 954
@@ -4668,8 +6325,8 @@
               "filename": "Untitled-design--900---450_2.png",
               "content_type": "image/webp",
               "size": 119234,
-              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b337494&is=6b322314&hm=9543747a9ffef8e049e36b3f0f53563773cadf9c43283bcbd84a6561b226da68&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b337494&is=6b322314&hm=9543747a9ffef8e049e36b3f0f53563773cadf9c43283bcbd84a6561b226da68&",
+              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b341d54&is=6b32cbd4&hm=a82a875c464fd1b8e34b179c5bdc2d6c092132f9ac1d646ed4d2883055991c47&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1580688442403061790/Untitled-design--900---450_2.png?ex=6b341d54&is=6b32cbd4&hm=a82a875c464fd1b8e34b179c5bdc2d6c092132f9ac1d646ed4d2883055991c47&",
               "path": "assets/messages/attachment_1580688442403061790.png",
               "width": 1800,
               "height": 900,
@@ -5309,8 +6966,8 @@
               "filename": "VID_20261217_215035_164_bsl.mp4",
               "content_type": "video/mp4",
               "size": 64933658,
-              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b3359dd&is=6b32085d&hm=2b693be9ed9400f0d44eee7b991078f8be0caef9d1c39a3910374f271cdb8dff&",
-              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b3359dd&is=6b32085d&hm=2b693be9ed9400f0d44eee7b991078f8be0caef9d1c39a3910374f271cdb8dff&",
+              "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b34029d&is=6b32b11d&hm=8c62925fb13813b39a18f684c05f6a5448af2bc380cde60bda13f66595ad0042&",
+              "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1583558861040652359/VID_20261217_215035_164_bsl.mp4?ex=6b34029d&is=6b32b11d&hm=8c62925fb13813b39a18f684c05f6a5448af2bc380cde60bda13f66595ad0042&",
               "path": "assets/messages/attachment_1583558861040652359.mp4",
               "width": 1440,
               "height": 2560,
@@ -5764,6 +7421,31 @@
             "channel_id": "1579225160374816870",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1584364575229485176",
+            "channel_id": "1579225160374816870",
+            "guild_id": null,
+            "author_id": "836963172513480723",
+            "author_name": "intolagent",
+            "created_at": "2026-12-21T00:19:10.805Z",
+            "edited_at": null,
+            "type": "default",
+            "content": "🦊  *Kit is on its way...coming soon...*",
+            "attachments": [
+              {
+                "id": "1584364574575169688",
+                "filename": "Meet-Kit.mp4",
+                "content_type": "video/mp4",
+                "size": 14505339,
+                "url": "https://cdn.discordapp.com/attachments/1579225160374816870/1584364574575169688/Meet-Kit.mp4?ex=6b33a53e&is=6b3253be&hm=71cc7248c73876fc0a531b891c8a15c0ca1e6fec6e3017f621009e40df868086&",
+                "proxy_url": "https://media.discordapp.net/attachments/1579225160374816870/1584364574575169688/Meet-Kit.mp4?ex=6b33a53e&is=6b3253be&hm=71cc7248c73876fc0a531b891c8a15c0ca1e6fec6e3017f621009e40df868086&"
+              }
+            ],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         },
         {
@@ -5797,6 +7479,22 @@
             "channel_id": "1579225160374816870",
             "guild_id": "1533809669900992562",
             "type": "default"
+          },
+          "referenced_message": {
+            "id": "1584530537270349846",
+            "channel_id": "1579225160374816870",
+            "guild_id": null,
+            "author_id": "1049816501567373383",
+            "author_name": "mattjzmes",
+            "created_at": "2026-12-21T11:18:39.239Z",
+            "edited_at": null,
+            "type": "reply",
+            "content": "think it’s time we bring back arc instead of a fox",
+            "attachments": [],
+            "embeds": [],
+            "stickers": [],
+            "components": [],
+            "flags": []
           }
         },
         {
@@ -6023,7 +7721,7 @@
                 "name": "✅",
                 "animated": false
               },
-              "count": 16
+              "count": 17
             }
           ],
           "components": [],
@@ -6058,7 +7756,7 @@
                 "name": "✅",
                 "animated": false
               },
-              "count": 56
+              "count": 57
             }
           ],
           "components": [],
@@ -6132,322 +7830,7 @@
                 "name": "✅",
                 "animated": false
               },
-              "count": 7
-            }
-          ],
-          "components": [],
-          "flags": [],
-          "reference": null
-        }
-      ]
-    },
-    "1537969616008118363": {
-      "channel_id": "1537969616008118363",
-      "guild_id": "1533809669900992562",
-      "message_count": 6,
-      "messages": [
-        {
-          "id": "1572515027221483591",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:33:18.406Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [
-            {
-              "id": "1572515027036930158",
-              "filename": "q_13.png",
-              "content_type": "image/png",
-              "size": 83024,
-              "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572515027036930158/q_13.png?ex=6b33623e&is=6b3210be&hm=da93687e4ba75ae1f3243a1141c1cd32a7d9ba52406389611af0eda6dd9dda31&",
-              "proxy_url": "https://media.discordapp.net/attachments/1537969616008118363/1572515027036930158/q_13.png?ex=6b33623e&is=6b3210be&hm=da93687e4ba75ae1f3243a1141c1cd32a7d9ba52406389611af0eda6dd9dda31&",
-              "path": "assets/messages/attachment_1572515027036930158.png",
-              "width": 5120,
-              "height": 1024,
-              "title": "q (13)"
-            }
-          ],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572515690156527667",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:35:56.462Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "**Welcome to Altare 👋**\n\nAgentic Infrastructure for the new world. Altare is your place for hosting web apps, bots, game servers or whatever you're working on, and it starts free with no compromises.\n\nWe offer a range of services:\n- App hosting: deploy your website, API, Discord bot, or anything you'd like\n- Game hosting: free game servers for Minecraft, Rust, and many other games\n- Databases: U3 for our globally deployed S3 storage service, KV for a high performance key value database, or managed Postgres, MySQL, Valkey, Redis and more\n- Sandboxes: your own personal Linux containers, easy to use with AI agents\n- Workstations: a desktop Linux machine, easily accessible from the console and with full KVM virtualisation\n\nYou can also earn Bolts, our free to earn currency used in combination with our Always Free plan. If you need more than what's available for free, you can upgrade to Altare Plus for only $7.99 USD per month",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572515934197915678",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:36:54.646Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [
-            {
-              "id": "1572515933958967376",
-              "filename": "q_15.png",
-              "content_type": "image/png",
-              "size": 56887,
-              "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572515933958967376/q_15.png?ex=6b336316&is=6b321196&hm=a86dec2f28c7b8455ee4c61afbbccfa3c1d2b7b66f18f90c655644f349f5f3c1&",
-              "proxy_url": "https://media.discordapp.net/attachments/1537969616008118363/1572515933958967376/q_15.png?ex=6b336316&is=6b321196&hm=a86dec2f28c7b8455ee4c61afbbccfa3c1d2b7b66f18f90c655644f349f5f3c1&",
-              "path": "assets/messages/attachment_1572515933958967376.png",
-              "width": 5120,
-              "height": 1024,
-              "title": "q (15)"
-            }
-          ],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572516027458388030",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:37:16.881Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "**Rules**\n\nPlease read <#1533809736603009075> before talking here. You also, as likely expected must abide by Altare's Terms of Service\n\nYou should also use tickets for any serious matter, rather than pinging support in a public channel",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [
-              "1533809736603009075"
-            ],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572516349274497045",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:38:33.608Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [
-            {
-              "id": "1572516349031481436",
-              "filename": "q_16.png",
-              "content_type": "image/png",
-              "size": 47391,
-              "url": "https://cdn.discordapp.com/attachments/1537969616008118363/1572516349031481436/q_16.png?ex=6b336379&is=6b3211f9&hm=54ae3e214a6d86d23f1f9185834b7af11fa5c81c988b18f8eedb2a0b60d60419&",
-              "proxy_url": "https://media.discordapp.net/attachments/1537969616008118363/1572516349031481436/q_16.png?ex=6b336379&is=6b3211f9&hm=54ae3e214a6d86d23f1f9185834b7af11fa5c81c988b18f8eedb2a0b60d60419&",
-              "path": "assets/messages/attachment_1572516349031481436.png",
-              "width": 5120,
-              "height": 1024,
-              "title": "q (16)"
-            }
-          ],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572516353091313767",
-          "channel_id": "1537969616008118363",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:38:34.518Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "**Get started**\n\nExplore our website ― https://altare.gg\nSign up to the Altare console ― https://console.altare.gg\nView our status page ― https://status.altare.gg\nCheck our documentation ― https://docs.altare.gg",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [
-            {
-              "emoji": {
-                "id": null,
-                "name": "👍",
-                "animated": false
-              },
-              "count": 41
-            },
-            {
-              "emoji": {
-                "id": "1507964760690524253",
-                "name": "stonks",
-                "animated": false
-              },
-              "count": 4,
-              "burst_count": 4
-            },
-            {
-              "emoji": {
-                "id": null,
-                "name": "❤️",
-                "animated": false
-              },
-              "count": 6
-            }
-          ],
-          "components": [],
-          "flags": [
-            "suppress_embeds"
-          ],
-          "reference": null
-        }
-      ]
-    },
-    "1533809736603009075": {
-      "channel_id": "1533809736603009075",
-      "guild_id": "1533809669900992562",
-      "message_count": 2,
-      "messages": [
-        {
-          "id": "1572516848736407673",
-          "channel_id": "1533809736603009075",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:40:32.689Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [
-            {
-              "id": "1572516848510050324",
-              "filename": "q_15.png",
-              "content_type": "image/png",
-              "size": 56887,
-              "url": "https://cdn.discordapp.com/attachments/1533809736603009075/1572516848510050324/q_15.png?ex=6b3363f0&is=6b321270&hm=a049f8b1e12b488380ed96e0a99a9127718aaac49750da3fe228c0d14fabf8b3&",
-              "proxy_url": "https://media.discordapp.net/attachments/1533809736603009075/1572516848510050324/q_15.png?ex=6b3363f0&is=6b321270&hm=a049f8b1e12b488380ed96e0a99a9127718aaac49750da3fe228c0d14fabf8b3&",
-              "path": "assets/messages/attachment_1572516848510050324.png",
-              "width": 5120,
-              "height": 1024,
-              "title": "q (15)"
-            }
-          ],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [],
-          "components": [],
-          "flags": [],
-          "reference": null
-        },
-        {
-          "id": "1572516853585154181",
-          "channel_id": "1533809736603009075",
-          "guild_id": "1533809669900992562",
-          "author_id": "1049816501567373383",
-          "created_at": "2026-11-18T07:40:33.845Z",
-          "edited_at": null,
-          "type": "default",
-          "pinned": false,
-          "tts": false,
-          "content": "No NSFW Content\n> The posting of any inappropriate, sexually explicit or suggestive content is not allowed.\n> Breach of this rule will result in the removal of the content and a permanent ban of the user from the server.\n\nNo Malicious Links\n> The sending of fake, malicious, misleading or any other kind of links is prohibited.\n> Any such links will be removed, and disciplinary action can be taken against the user.\n\nNo FUD or Misinformation\n> It is prohibited to spread any misinformation or rumors regarding Altare or to panic the community.\n> Misleading the community members will be considered a permanent ban offense.\n\nNo Advertising or Self-Promotion\n> Any form of advertising of other Discord servers, business, product, service or self-promotion is prohibited. Please use the <#1563879623194976266> channel for this only\n> The violation of this rule will result in the deletion of the content and bans.\n\nNo Spamming\n> Repetitive posting, excessive tagging, or any kind of spamming is prohibited.\n> Warnings will be provided to the user, and temporary or permanent banning may follow.\n\nAdherence to ToS\n> All users are expected to adhere to this community policy and Terms of Service (ToS) and Discord ToS.\n> Ignorance of the rules will not serve as an excuse to any user.\n\nNo DM Advertisement or Solicitations\n> No advertisement or recruiting or soliciting via direct messages is permitted.\nThis includes in case of partnerships/collaboration solicitation.\n\nRespectfulness\n> Jokes, discussions, hate speeches, harassment, personal attacks related to suicide or self-harm, abusive and discriminatory are strictly prohibited.\n\nEnforcement\n> The staff reserves the right to remove any content and enforce the penalty if required.\n> Depending on the severity of the breach, warnings, mutes, kicks or bans can be issued.",
-          "mentions": {
-            "users": [],
-            "roles": [],
-            "channels": [
-              "1563879623194976266"
-            ],
-            "everyone": false,
-            "here": false
-          },
-          "attachments": [],
-          "embeds": [],
-          "stickers": [],
-          "reactions": [
-            {
-              "emoji": {
-                "id": null,
-                "name": "💗",
-                "animated": false
-              },
-              "count": 7
+              "count": 8
             }
           ],
           "components": [],
