@@ -18,18 +18,20 @@ interface Props {
 const { archive, activeChannelId } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+const activeChannelMeta = archive.channels[activeChannelId] ?? null;
+const activeArchivedRaw = archive.archivedChannels[activeChannelId] ?? null;
+const activeGuildId = activeArchivedRaw?.guildId ?? activeChannelMeta?.guildId ?? null;
+const guildList = Object.values(archive.guilds);
 const guild =
-  (archive.defaultGuildId ? archive.guilds[archive.defaultGuildId] : null) ??
-  Object.values(archive.guilds)[0] ??
-  null;
+  (activeGuildId ? archive.guilds[activeGuildId] : null) ??
+  (guildList.length === 1 ? guildList[0] : null);
 
-const activeArchived = archive.archivedChannels[activeChannelId] ?? {
+const activeArchived = activeArchivedRaw ?? {
   channelId: activeChannelId,
   guildId: guild?.id ?? null,
   messageCount: 0,
   messages: [],
 };
-const activeChannelMeta = archive.channels[activeChannelId] ?? null;
 
 const archivedChannelIds = new Set(Object.keys(archive.archivedChannels));
 
@@ -46,16 +48,53 @@ for (const m of activeArchived.messages) {
   messagesById.set(m.id, m);
 }
 
-const sortedArchivedChannelIds = Object.keys(archive.archivedChannels).sort((a, b) => {
-  const ca = archive.channels[a];
-  const cb = archive.channels[b];
-  return (ca?.position ?? 0) - (cb?.position ?? 0) || a.localeCompare(b);
-});
+const sortChannelIds = (ids: string[]) =>
+  ids.sort((a, b) => {
+    const ca = archive.channels[a];
+    const cb = archive.channels[b];
+    return (ca?.position ?? 0) - (cb?.position ?? 0) || a.localeCompare(b);
+  });
 
-// Build channel tree for server metadata panel
-const allChannels = Object.values(archive.channels).sort(
-  (a, b) => a.position - b.position || a.id.localeCompare(b.id)
-);
+const sortedArchivedChannelIds = sortChannelIds(Object.keys(archive.archivedChannels));
+
+// Group archived channels by server for the sidebar when multiple contexts exist
+const sidebarGroups: Array<{ key: string; label: string | null; channelIds: string[] }> = [];
+{
+  const grouped = new Map<string, string[]>();
+  for (const cid of sortedArchivedChannelIds) {
+    const gid = archive.archivedChannels[cid]?.guildId ?? archive.channels[cid]?.guildId ?? "__dm__";
+    const list = grouped.get(gid);
+    if (list) {
+      list.push(cid);
+    } else {
+      grouped.set(gid, [cid]);
+    }
+  }
+  const showGroupLabels = grouped.size > 1;
+  const groupKeys = Array.from(grouped.keys()).sort((a, b) => {
+    if (a === "__dm__") return 1;
+    if (b === "__dm__") return -1;
+    const na = archive.guilds[a]?.name ?? a;
+    const nb = archive.guilds[b]?.name ?? b;
+    return na.localeCompare(nb) || a.localeCompare(b);
+  });
+  for (const key of groupKeys) {
+    sidebarGroups.push({
+      key,
+      label: showGroupLabels
+        ? key === "__dm__"
+          ? "Direct Messages"
+          : archive.guilds[key]?.name ?? key
+        : null,
+      channelIds: grouped.get(key) || [],
+    });
+  }
+}
+
+// Build channel tree, roles, and users scoped to the active server
+const allChannels = Object.values(archive.channels)
+  .filter((c) => !guild || c.guildId === guild.id)
+  .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
 const categoryChannels = allChannels.filter((c) => c.typeId === 4);
 const categoryIds = new Set(categoryChannels.map((c) => c.id));
 const uncategorizedChannels = allChannels.filter(
@@ -71,12 +110,37 @@ for (const ch of allChannels) {
   }
 }
 
-const sortedRoles = Object.values(archive.roles).sort(
-  (a, b) => b.position - a.position || a.id.localeCompare(b.id)
-);
+const sortedRoles = Object.values(archive.roles)
+  .filter((r) => !guild || r.guildId === guild.id)
+  .sort((a, b) => b.position - a.position || a.id.localeCompare(b.id));
 
-const sortedUsers = Object.values(archive.users).sort((a, b) =>
-  (a.displayName || a.name).localeCompare(b.displayName || b.name)
+const guildUserIds = guild ? new Set(guild.memberIds) : null;
+if (guild && guildUserIds) {
+  for (const chData of Object.values(archive.archivedChannels)) {
+    const chGuildId = chData.guildId ?? archive.channels[chData.channelId]?.guildId ?? null;
+    if (chGuildId !== guild.id) continue;
+    for (const m of chData.messages) {
+      guildUserIds.add(m.authorId);
+    }
+  }
+}
+const sortedUsers = Object.values(archive.users)
+  .filter(
+    (u) =>
+      !guild ||
+      Boolean(guildUserIds?.has(u.id)) ||
+      Boolean(u.guildProfiles[guild.id])
+  )
+  .sort((a, b) => (a.displayName || a.name).localeCompare(b.displayName || b.name));
+
+const guildArchivedChannels = guild
+  ? Object.values(archive.archivedChannels).filter(
+      (ch) => (ch.guildId ?? archive.channels[ch.channelId]?.guildId ?? null) === guild.id
+    )
+  : Object.values(archive.archivedChannels);
+const guildArchivedMessageCount = guildArchivedChannels.reduce(
+  (sum, ch) => sum + ch.messageCount,
+  0
 );
 
 function rgbString(rgb: [number, number, number] | null | undefined): string | null {
@@ -145,11 +209,14 @@ const pageTitle = guild
               </div>
               {guild.description && <p class="guild-desc">{guild.description}</p>}
               <div class="guild-stats muted">
-                <span>{archive.totalMessages} archived message(s)</span>
-                <span>{Object.keys(archive.archivedChannels).length} archived channel(s)</span>
+                <span>{guildArchivedMessageCount} archived message(s)</span>
+                <span>{guildArchivedChannels.length} archived channel(s)</span>
                 <span>{allChannels.length} total channel(s)</span>
                 <span>{sortedRoles.length} role(s)</span>
                 <span>{sortedUsers.length} user(s)</span>
+                {guildList.length > 1 && (
+                  <span>({archive.totalMessages} total in snapshot)</span>
+                )}
                 {archive.archivedAt && (
                   <span>
                     archived <DateTime timestamp={archive.archivedAt} />
@@ -256,23 +323,28 @@ const pageTitle = guild
   <div class="viewer-layout">
     <aside class="sidebar outline">
       <h3>Archived channels</h3>
-      <ul class="channel-nav">
-        {
-          sortedArchivedChannelIds.map((cid) => {
-            const ch = archive.channels[cid];
-            const info = archive.archivedChannels[cid];
-            const active = cid === activeChannelId;
-            return (
-              <li>
-                <a href={archivePath(archive.slug, cid)} class:list={{ active }}>
-                  <span>#{ch?.name || cid}</span>
-                  <span class="short-code">{info.messageCount}</span>
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
+      {
+        sidebarGroups.map((group) => (
+          <div class="channel-group">
+            {group.label && <h4 class="channel-group-label">{group.label}</h4>}
+            <ul class="channel-nav">
+              {group.channelIds.map((cid) => {
+                const ch = archive.channels[cid];
+                const info = archive.archivedChannels[cid];
+                const active = cid === activeChannelId;
+                return (
+                  <li>
+                    <a href={archivePath(archive.slug, cid)} class:list={{ active }}>
+                      <span>#{ch?.name || cid}</span>
+                      <span class="short-code">{info.messageCount}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
+      }
 
       <div class="sidebar-meta muted">
         <div>
@@ -769,6 +841,19 @@ const pageTitle = guild
   .sidebar h3 {
     margin-top: 0;
     color: var(--primary-color);
+  }
+
+  .channel-group + .channel-group {
+    margin-top: 0.9em;
+    padding-top: 0.7em;
+    border-top: 1px solid var(--tertiary-color);
+  }
+
+  .channel-group-label {
+    margin: 0 0 0.4em;
+    font-size: 0.85em;
+    color: var(--secondary-color);
+    opacity: 0.85;
   }
 
   .channel-nav {

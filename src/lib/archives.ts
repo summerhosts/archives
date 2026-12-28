@@ -289,9 +289,10 @@ function normalizeV2(folder: string, data: any): NormalizedArchive {
   const parsedDate = parseFolderDateMs(folder);
   const archivedAtMs = data.archived_at ? Date.parse(data.archived_at) : 0;
 
+  const guildNames = Object.values(guilds).map((g) => g.name);
   return {
     slug: folder,
-    title: defaultGuildId ? `${guilds[defaultGuildId].name} (${parsedDate.dateLabel})` : folder,
+    title: guildNames.length > 0 ? `${guildNames.join(", ")} (${parsedDate.dateLabel})` : folder,
     format: "v2",
     dateLabel: parsedDate.dateLabel,
     sortTimeMs: archivedAtMs || parsedDate.sortTimeMs,

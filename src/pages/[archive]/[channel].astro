@@ -27,9 +27,16 @@ export function getStaticPaths() {
     for (const gid of Object.keys(archive.guilds)) {
       if (seen.has(gid)) continue;
       seen.add(gid);
+      const guildChannelId =
+        archive.requestedChannelIds.find(
+          (cid) => archive.archivedChannels[cid]?.guildId === gid
+        ) ??
+        Object.values(archive.archivedChannels).find((ch) => ch.guildId === gid)
+          ?.channelId ??
+        fallbackChannelId;
       paths.push({
         params: { archive: archive.slug, channel: gid },
-        props: { archive, activeChannelId: fallbackChannelId },
+        props: { archive, activeChannelId: guildChannelId },
       });
     }
   }
