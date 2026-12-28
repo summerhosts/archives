@@ -1,0 +1,237 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DateTime from "../components/DateTime.astro";
+import MediaItem from "../components/MediaItem.astro";
+import { archivePath, getAllArchives } from "../lib/archives";
+import { getManifestSummary } from "../lib/media";
+
+const archives = getAllArchives();
+const mediaSummary = getManifestSummary();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const totalMessages = archives.reduce((acc, a) => acc + a.totalMessages, 0);
+const servers = Array.from(
+  new Set(
+    archives
+      .map((a) => (a.defaultGuildId ? a.guilds[a.defaultGuildId]?.name : null))
+      .filter((x): x is string => Boolean(x))
+  )
+).sort();
+const formats = ["v2", "v1", "v0", "md"];
+---
+
+<BaseLayout
+  title="Summerhosts Archives"
+  description="Archived Discord servers, channels, messages, and attachments."
+>
+  <h2>Discord Archives</h2>
+  <p>
+    Archived Discord servers, channels, messages, roles, and attachments from summer hosts.
+    All {archives.length} snapshots ({totalMessages} messages) are searchable below.
+  </p>
+
+  <div class="manifest-bar outline">
+    <span>
+      Media manifest: <span class="short-code">{mediaSummary.totalFiles}</span> unique files (
+      <span class="short-code">{(mediaSummary.totalBytes / 1024 / 1024).toFixed(2)} MB</span>)
+    </span>
+    <a href={`${base}/media-manifest.json`} target="_blank" rel="noopener noreferrer">
+      media-manifest.json
+    </a>
+    {
+      mediaSummary.iaItemUrl && (
+        <a href={mediaSummary.iaItemUrl} target="_blank" rel="noopener noreferrer">
+          Internet Archive
+        </a>
+      )
+    }
+  </div>
+
+  <div class="filter-bar">
+    <input
+      id="archive-search"
+      class="input"
+      type="search"
+      placeholder="Filter by server, date, or guild ID..."
+      aria-label="Filter archives"
+    />
+    <select id="format-filter" class="input" aria-label="Filter by format">
+      <option value="">All formats</option>
+      {formats.map((f) => <option value={f}>{f}</option>)}
+    </select>
+    <select id="server-filter" class="input" aria-label="Filter by server">
+      <option value="">All servers</option>
+      {servers.map((s) => <option value={s.toLowerCase()}>{s}</option>)}
+    </select>
+  </div>
+
+  <div id="archive-grid" class="card-grid archives-grid">
+    {
+      archives.map((a) => {
+        const guild = a.defaultGuildId ? a.guilds[a.defaultGuildId] : null;
+        const guildName = guild?.name ?? a.slug;
+        const channelNames = Object.keys(a.archivedChannels).map(
+          (cid) => `#${a.channels[cid]?.name || cid}`
+        );
+
+        return (
+          <a
+            class="archive-card outline"
+            href={archivePath(a.slug)}
+            data-format={a.format}
+            data-server={guildName.toLowerCase()}
+            data-search={`${guildName} ${a.defaultGuildId || ""} ${a.dateLabel} ${a.slug} ${channelNames.join(" ")}`.toLowerCase()}
+          >
+            <div class="card-top">
+              {guild?.icon && (
+                <div class="card-icon">
+                  <MediaItem media={guild.icon} alt={`${guildName} icon`} />
+                </div>
+              )}
+              <div>
+                <h3>{guildName}</h3>
+                <div class="card-tags">
+                  <span class="pill">{a.format}</span>
+                  <span class="short-code">{a.dateLabel}</span>
+                  {a.defaultGuildId && <span class="short-code">{a.defaultGuildId}</span>}
+                </div>
+              </div>
+            </div>
+
+            {guild?.description && <p class="card-desc">{guild.description}</p>}
+
+            <div class="card-stats muted">
+              <span>{Object.keys(a.archivedChannels).length} channel(s)</span>
+              <span>{a.totalMessages} message(s)</span>
+              <span>{a.totalAttachments} attachment(s)</span>
+            </div>
+
+            <div class="card-channels muted">{channelNames.join(", ")}</div>
+
+            {a.archivedAt && (
+              <div class="card-time muted">
+                Archived <DateTime timestamp={a.archivedAt} />
+              </div>
+            )}
+          </a>
+        );
+      })
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const search = document.getElementById("archive-search") as HTMLInputElement | null;
+  const formatSel = document.getElementById("format-filter") as HTMLSelectElement | null;
+  const serverSel = document.getElementById("server-filter") as HTMLSelectElement | null;
+  const grid = document.getElementById("archive-grid");
+
+  if (search && formatSel && serverSel && grid) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>(".archive-card"));
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      const fmt = formatSel.value;
+      const srv = serverSel.value;
+      for (const card of cards) {
+        const matchQ = !q || (card.dataset.search || "").includes(q);
+        const matchF = !fmt || card.dataset.format === fmt;
+        const matchS = !srv || card.dataset.server === srv;
+        card.style.display = matchQ && matchF && matchS ? "" : "none";
+      }
+    };
+    search.addEventListener("input", apply);
+    formatSel.addEventListener("change", apply);
+    serverSel.addEventListener("change", apply);
+  }
+</script>
+
+<style>
+  .manifest-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    align-items: center;
+    padding: 0.75em 1em;
+    margin-bottom: 1em;
+    border-radius: 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-bottom: 1.2em;
+  }
+
+  .filter-bar .input[type="search"] {
+    flex: 1;
+    min-width: 14em;
+  }
+
+  .archives-grid {
+    gap: 0;
+  }
+
+  .archive-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    padding: 1em;
+    border-radius: 0;
+    text-decoration: none;
+    transition: background-color 100ms;
+  }
+
+  .archive-card:hover {
+    background-color: var(--tertiary-color);
+  }
+
+  .card-top {
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+  }
+
+  .card-icon {
+    width: 3em;
+    height: 3em;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--tertiary-color);
+  }
+
+  .card-icon :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-top h3 {
+    margin: 0 0 0.25em;
+    color: var(--primary-color);
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    align-items: center;
+  }
+
+  .card-desc {
+    margin: 0;
+    font-size: 0.92em;
+  }
+
+  .card-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    font-size: 0.9em;
+  }
+
+  .card-channels,
+  .card-time {
+    font-size: 0.85em;
+  }
+</style>

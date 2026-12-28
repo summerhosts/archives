@@ -1,0 +1,56 @@
+---
+interface Props {
+  timestamp: number | string;
+}
+
+const { timestamp: rawTimestamp } = Astro.props;
+const parsed =
+  typeof rawTimestamp === "string"
+    ? /^\d+$/.test(rawTimestamp)
+      ? parseInt(rawTimestamp, 10)
+      : Date.parse(rawTimestamp)
+    : rawTimestamp;
+const time = Number.isNaN(parsed) ? String(rawTimestamp) : new Date(parsed).toLocaleString();
+---
+
+<span
+  class="datetime"
+  data-timestamp={String(rawTimestamp)}
+  data-formatted={time}
+>
+  <span class="time">{time}</span>
+</span>
+
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>(".datetime")) {
+    const timeEl = el.querySelector<HTMLElement>(".time");
+    if (!timeEl) continue;
+
+    const rawTimestamp = el.dataset.timestamp ?? "";
+    const parsed = /^\d+$/.test(rawTimestamp)
+      ? Number.parseInt(rawTimestamp, 10)
+      : Date.parse(rawTimestamp);
+    const localText = Number.isNaN(parsed)
+      ? el.dataset.formatted ?? rawTimestamp
+      : new Date(parsed).toLocaleString();
+
+    timeEl.textContent = localText;
+
+    el.addEventListener("mouseenter", () => {
+      timeEl.textContent = rawTimestamp;
+      timeEl.classList.add("short-code");
+    });
+
+    el.addEventListener("mouseleave", () => {
+      timeEl.textContent = localText;
+      timeEl.classList.remove("short-code");
+    });
+  }
+</script>
+
+<style>
+  .datetime {
+    cursor: pointer;
+    display: inline-block;
+  }
+</style>

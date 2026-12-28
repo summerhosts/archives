@@ -1,0 +1,68 @@
+---
+import type { ResolvedMedia } from "../types/archive";
+
+interface Props {
+  media: ResolvedMedia;
+  alt?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+}
+
+const { media, alt = "", class: className = "", loading = "lazy" } = Astro.props;
+const titleParts: string[] = [];
+if (media.sha256) titleParts.push(`sha256: ${media.sha256}`);
+if (media.size) titleParts.push(`${(media.size / 1024).toFixed(1)} KB`);
+const titleAttr = titleParts.length ? titleParts.join(" | ") : undefined;
+---
+
+{
+  media.isVideo ? (
+    <video
+      class:list={["archive-video", className]}
+      src={media.src}
+      controls
+      preload="metadata"
+      title={titleAttr}
+    />
+  ) : (
+    <img
+      class:list={["archive-img", className]}
+      src={media.src}
+      data-fallback-src={media.fallbackSrc ?? undefined}
+      alt={alt}
+      loading={loading}
+      title={titleAttr}
+    />
+  )
+}
+
+<script>
+  for (const img of document.querySelectorAll<HTMLImageElement>("img[data-fallback-src]")) {
+    img.addEventListener(
+      "error",
+      () => {
+        const fb = img.dataset.fallbackSrc;
+        if (fb && img.src !== fb) {
+          img.removeAttribute("data-fallback-src");
+          img.src = fb;
+        }
+      },
+      { once: true }
+    );
+  }
+</script>
+
+<style>
+  .archive-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .archive-video {
+    max-width: 100%;
+    max-height: 28em;
+    display: block;
+    background-color: var(--background-color);
+  }
+</style>

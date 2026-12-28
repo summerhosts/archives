@@ -1,0 +1,1079 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DateTime from "./DateTime.astro";
+import MediaItem from "./MediaItem.astro";
+import { archivePath } from "../lib/archives";
+import { renderDiscordMarkdown } from "../lib/markdown";
+import type {
+  NormalizedArchive,
+  NormalizedChannel,
+  NormalizedMessage,
+} from "../types/archive";
+
+interface Props {
+  archive: NormalizedArchive;
+  activeChannelId: string;
+}
+
+const { archive, activeChannelId } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const guild =
+  (archive.defaultGuildId ? archive.guilds[archive.defaultGuildId] : null) ??
+  Object.values(archive.guilds)[0] ??
+  null;
+
+const activeArchived = archive.archivedChannels[activeChannelId] ?? {
+  channelId: activeChannelId,
+  guildId: guild?.id ?? null,
+  messageCount: 0,
+  messages: [],
+};
+const activeChannelMeta = archive.channels[activeChannelId] ?? null;
+
+const archivedChannelIds = new Set(Object.keys(archive.archivedChannels));
+
+const mdCtx = {
+  archiveSlug: archive.slug,
+  users: archive.users,
+  roles: archive.roles,
+  channels: archive.channels,
+  archivedChannelIds,
+};
+
+const messagesById = new Map<string, NormalizedMessage>();
+for (const m of activeArchived.messages) {
+  messagesById.set(m.id, m);
+}
+
+const sortedArchivedChannelIds = Object.keys(archive.archivedChannels).sort((a, b) => {
+  const ca = archive.channels[a];
+  const cb = archive.channels[b];
+  return (ca?.position ?? 0) - (cb?.position ?? 0) || a.localeCompare(b);
+});
+
+// Build channel tree for server metadata panel
+const allChannels = Object.values(archive.channels).sort(
+  (a, b) => a.position - b.position || a.id.localeCompare(b.id)
+);
+const categoryChannels = allChannels.filter((c) => c.typeId === 4);
+const categoryIds = new Set(categoryChannels.map((c) => c.id));
+const uncategorizedChannels = allChannels.filter(
+  (c) => c.typeId !== 4 && (!c.parentId || !categoryIds.has(c.parentId))
+);
+const childrenByCategory = new Map<string, NormalizedChannel[]>();
+for (const cat of categoryChannels) {
+  childrenByCategory.set(cat.id, []);
+}
+for (const ch of allChannels) {
+  if (ch.typeId !== 4 && ch.parentId && childrenByCategory.has(ch.parentId)) {
+    childrenByCategory.get(ch.parentId)!.push(ch);
+  }
+}
+
+const sortedRoles = Object.values(archive.roles).sort(
+  (a, b) => b.position - a.position || a.id.localeCompare(b.id)
+);
+
+const sortedUsers = Object.values(archive.users).sort((a, b) =>
+  (a.displayName || a.name).localeCompare(b.displayName || b.name)
+);
+
+function rgbString(rgb: [number, number, number] | null | undefined): string | null {
+  if (!rgb) return null;
+  if (rgb[0] === 0 && rgb[1] === 0 && rgb[2] === 0) return null;
+  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+}
+
+function formatBytes(size: number | null): string {
+  if (size === null || size === undefined) return "";
+  if (size < 1024) return `${size} B`;
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+  return `${(size / 1024 / 1024).toFixed(2)} MB`;
+}
+
+function authorDisplay(msg: NormalizedMessage) {
+  const u = archive.users[msg.authorId];
+  const profile = guild && u ? u.guildProfiles[guild.id] : undefined;
+  const display =
+    profile?.nickname ||
+    u?.displayName ||
+    msg.authorFallbackDisplayName ||
+    u?.name ||
+    msg.authorFallbackName ||
+    msg.authorId;
+  const username = u?.name || msg.authorFallbackName || msg.authorId;
+  return { user: u, profile, display, username };
+}
+
+const channelTitle = activeChannelMeta ? `#${activeChannelMeta.name}` : `#${activeChannelId}`;
+const pageTitle = guild
+  ? `${channelTitle} - ${guild.name} (${archive.dateLabel}) | Summerhosts Archives`
+  : `${archive.title} | Summerhosts Archives`;
+---
+
+<BaseLayout title={pageTitle} description={guild?.description ?? archive.title}>
+  <div class="breadcrumbs">
+    <a href={`${base}/`}>Archives</a>
+    <span>/</span>
+    <span>{guild?.name ?? archive.slug}</span>
+    <span>/</span>
+    <span>{channelTitle}</span>
+  </div>
+
+  {
+    guild && (
+      <section class="guild-header outline">
+        {guild.banner && (
+          <div class="guild-banner">
+            <MediaItem media={guild.banner} alt={`${guild.name} banner`} loading="eager" />
+          </div>
+        )}
+        <div class="guild-body">
+          <div class="guild-top">
+            {guild.icon && (
+              <div class="guild-icon">
+                <MediaItem media={guild.icon} alt={`${guild.name} icon`} loading="eager" />
+              </div>
+            )}
+            <div class="guild-meta">
+              <div class="guild-title-row">
+                <h2>{guild.name}</h2>
+                <span class="short-code">{guild.id}</span>
+                <span class="pill">{archive.format}</span>
+                <span class="pill">{archive.dateLabel}</span>
+              </div>
+              {guild.description && <p class="guild-desc">{guild.description}</p>}
+              <div class="guild-stats muted">
+                <span>{archive.totalMessages} archived message(s)</span>
+                <span>{Object.keys(archive.archivedChannels).length} archived channel(s)</span>
+                <span>{allChannels.length} total channel(s)</span>
+                <span>{sortedRoles.length} role(s)</span>
+                <span>{sortedUsers.length} user(s)</span>
+                {archive.archivedAt && (
+                  <span>
+                    archived <DateTime timestamp={archive.archivedAt} />
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <details class="server-details">
+            <summary>Server metadata (channels, roles, members)</summary>
+            <div class="details-grid">
+              <div>
+                <h3>Channels ({allChannels.length})</h3>
+                <ul class="meta-list">
+                  {uncategorizedChannels.map((ch) => (
+                    <li>
+                      {archivedChannelIds.has(ch.id) ? (
+                        <a href={archivePath(archive.slug, ch.id)}>#{ch.name}</a>
+                      ) : (
+                        <span>#{ch.name}</span>
+                      )}
+                      <span class="muted"> [{ch.typeName}]</span>
+                      <span class="short-code">{ch.id}</span>
+                    </li>
+                  ))}
+                  {categoryChannels.map((cat) => (
+                    <li>
+                      <strong>{cat.name}</strong>
+                      <span class="short-code">{cat.id}</span>
+                      <ul>
+                        {(childrenByCategory.get(cat.id) || []).map((ch) => (
+                          <li>
+                            {archivedChannelIds.has(ch.id) ? (
+                              <a href={archivePath(archive.slug, ch.id)}>#{ch.name}</a>
+                            ) : (
+                              <span>#{ch.name}</span>
+                            )}
+                            <span class="muted"> [{ch.typeName}]</span>
+                            <span class="short-code">{ch.id}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3>Roles ({sortedRoles.length})</h3>
+                <ul class="meta-list">
+                  {sortedRoles.map((r) => {
+                    const color = rgbString(r.primaryColor);
+                    return (
+                      <li class="role-row">
+                        <span
+                          class="role-swatch"
+                          style={color ? `background-color: ${color};` : undefined}
+                        />
+                        {r.icon && (
+                          <span class="role-icon-wrap">
+                            <MediaItem media={r.icon} alt="" />
+                          </span>
+                        )}
+                        <span>{r.name}</span>
+                        <span class="short-code">{r.id}</span>
+                        {r.memberIds.length > 0 && (
+                          <span class="muted">({r.memberIds.length})</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div>
+                <h3>Users ({sortedUsers.length})</h3>
+                <ul class="meta-list">
+                  {sortedUsers.map((u) => {
+                    const gp = guild ? u.guildProfiles[guild.id] : undefined;
+                    return (
+                      <li class="user-row">
+                        {u.avatar && (
+                          <span class="mini-avatar">
+                            <MediaItem media={u.avatar} alt={u.name} />
+                          </span>
+                        )}
+                        <span>{gp?.nickname || u.displayName || u.name}</span>
+                        {u.name && <span class="muted">({u.name})</span>}
+                        {u.bot && <span class="pill">BOT</span>}
+                        <span class="short-code">{u.id}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="viewer-layout">
+    <aside class="sidebar outline">
+      <h3>Archived channels</h3>
+      <ul class="channel-nav">
+        {
+          sortedArchivedChannelIds.map((cid) => {
+            const ch = archive.channels[cid];
+            const info = archive.archivedChannels[cid];
+            const active = cid === activeChannelId;
+            return (
+              <li>
+                <a href={archivePath(archive.slug, cid)} class:list={{ active }}>
+                  <span>#{ch?.name || cid}</span>
+                  <span class="short-code">{info.messageCount}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <div class="sidebar-meta muted">
+        <div>
+          Source: <span class="short-code">{archive.sourceFile}</span>
+        </div>
+        <div>
+          Attachments: <span class="short-code">{archive.totalAttachments}</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="channel-pane">
+      <div class="channel-header outline">
+        <div class="channel-title-row">
+          <h2>{channelTitle}</h2>
+          <span class="short-code">{activeChannelId}</span>
+          {activeChannelMeta?.nsfw && <span class="pill">nsfw</span>}
+          {
+            activeChannelMeta?.slowmodeDelay ? (
+              <span class="pill">slowmode {activeChannelMeta.slowmodeDelay}s</span>
+            ) : null
+          }
+        </div>
+        {activeChannelMeta?.topic && <p class="channel-topic">{activeChannelMeta.topic}</p>}
+
+        <div class="controls">
+          <input
+            id="msg-search"
+            class="input"
+            type="search"
+            placeholder="Filter messages or authors..."
+            aria-label="Filter messages or authors"
+          />
+          <button id="sort-toggle" class="btn" type="button" data-order="asc">
+            Order: Oldest first
+          </button>
+          <span id="msg-count" class="muted">
+            {activeArchived.messages.length} message(s)
+          </span>
+        </div>
+      </div>
+
+      <div id="messages-list" class="messages-list">
+        {
+          activeArchived.messages.map((msg) => {
+            const { user, display, username } = authorDisplay(msg);
+            const refMsg = msg.reference?.messageId
+              ? messagesById.get(msg.reference.messageId)
+              : undefined;
+            const refAuthor = refMsg ? authorDisplay(refMsg).display : null;
+            const bodyHtml = renderDiscordMarkdown(msg.content, mdCtx);
+
+            return (
+              <article
+                id={`msg-${msg.id}`}
+                class="message outline"
+                data-id={msg.id}
+                data-ts={String(msg.timestampMs)}
+                data-search={`${display} ${username} ${msg.authorId} ${msg.content}`.toLowerCase()}
+              >
+                {msg.reference?.messageId && (
+                  <div class="reply-row muted">
+                    <span>Replying to</span>
+                    {refMsg ? (
+                      <a href={`#msg-${refMsg.id}`}>
+                        @{refAuthor}:{" "}
+                        {(refMsg.content || "[attachment/embed]").slice(0, 80)}
+                      </a>
+                    ) : (
+                      <span class="short-code">{msg.reference.messageId}</span>
+                    )}
+                  </div>
+                )}
+
+                <header class="msg-header">
+                  {user?.avatar && (
+                    <div class="msg-avatar">
+                      <MediaItem media={user.avatar} alt={display} />
+                    </div>
+                  )}
+                  <div class="msg-author-meta">
+                    <div class="msg-author-line">
+                      <strong class="author-name">{display}</strong>
+                      {username !== display && <span class="muted">({username})</span>}
+                      {user?.bot && <span class="pill">BOT</span>}
+                      <span class="short-code">{msg.authorId}</span>
+                      <span class="muted">
+                        <DateTime timestamp={msg.timestampMs} />
+                      </span>
+                      {msg.editedAt && <span class="muted">(edited)</span>}
+                      {msg.pinned && <span class="pill">pinned</span>}
+                      {msg.type !== "default" && msg.type !== "reply" && (
+                        <span class="pill">{msg.type}</span>
+                      )}
+                      <a class="permalink" href={`#msg-${msg.id}`} title="Permalink">
+                        #
+                      </a>
+                    </div>
+                  </div>
+                </header>
+
+                {bodyHtml && <div class="msg-body" set:html={bodyHtml} />}
+
+                {msg.attachments.length > 0 && (
+                  <div class="attachments">
+                    {msg.attachments.map((att) => {
+                      const ct = att.contentType || "";
+                      const isMedia =
+                        att.media.isVideo ||
+                        ct.startsWith("image/") ||
+                        (!ct && /\.(png|jpe?g|gif|webp|mp4|webm)$/i.test(att.media.src));
+                      return (
+                        <div class="attachment-item">
+                          {isMedia ? (
+                            <a
+                              href={att.media.src}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="media-link"
+                            >
+                              <MediaItem
+                                media={att.media}
+                                alt={att.description || att.filename || "attachment"}
+                              />
+                            </a>
+                          ) : (
+                            <a href={att.media.src} target="_blank" rel="noopener noreferrer">
+                              {att.filename || att.media.src}
+                            </a>
+                          )}
+                          <div class="att-meta muted">
+                            {att.filename && <span>{att.filename}</span>}
+                            {att.size ? <span>{formatBytes(att.size)}</span> : null}
+                            {att.media.sha256 && (
+                              <span class="short-code" title={att.media.sha256}>
+                                sha256:{att.media.sha256.slice(0, 12)}
+                              </span>
+                            )}
+                            {att.media.fallbackSrc && (
+                              <a
+                                href={att.media.fallbackSrc}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                mirror
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {msg.stickers.length > 0 && (
+                  <div class="stickers">
+                    {msg.stickers.map((st) => (
+                      <div class="sticker-item">
+                        <img src={st.url} alt={st.name} loading="lazy" />
+                        <span class="muted">{st.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {msg.embeds.length > 0 && (
+                  <div class="embeds">
+                    {msg.embeds.map((emb) => {
+                      const borderCol = rgbString(emb.color);
+                      return (
+                        <div
+                          class="quote embed-card"
+                          style={borderCol ? `border-left-color: ${borderCol};` : undefined}
+                        >
+                          {emb.provider?.name && (
+                            <div class="embed-provider muted">{emb.provider.name}</div>
+                          )}
+                          {emb.author?.name && (
+                            <div class="embed-author">
+                              {emb.author.url ? (
+                                <a
+                                  href={emb.author.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {emb.author.name}
+                                </a>
+                              ) : (
+                                emb.author.name
+                              )}
+                            </div>
+                          )}
+                          {emb.title && (
+                            <div class="embed-title">
+                              {emb.url ? (
+                                <a href={emb.url} target="_blank" rel="noopener noreferrer">
+                                  {emb.title}
+                                </a>
+                              ) : (
+                                emb.title
+                              )}
+                            </div>
+                          )}
+                          {emb.description && (
+                            <div
+                              class="embed-desc"
+                              set:html={renderDiscordMarkdown(emb.description, mdCtx)}
+                            />
+                          )}
+                          {emb.fields.length > 0 && (
+                            <div class="embed-fields">
+                              {emb.fields.map((f) => (
+                                <div class:list={["embed-field", { inline: f.inline }]}>
+                                  <strong>{f.name}</strong>
+                                  <div set:html={renderDiscordMarkdown(f.value, mdCtx)} />
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          {emb.imageUrl && (
+                            <a href={emb.imageUrl} target="_blank" rel="noopener noreferrer">
+                              <img
+                                class="embed-image"
+                                src={emb.imageUrl}
+                                alt=""
+                                loading="lazy"
+                              />
+                            </a>
+                          )}
+                          {emb.thumbnailUrl && !emb.imageUrl && (
+                            <a
+                              href={emb.thumbnailUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <img
+                                class="embed-thumb"
+                                src={emb.thumbnailUrl}
+                                alt=""
+                                loading="lazy"
+                              />
+                            </a>
+                          )}
+                          {(emb.footer?.text || emb.timestamp) && (
+                            <div class="embed-footer muted">
+                              {emb.footer?.text && <span>{emb.footer.text}</span>}
+                              {emb.timestamp && <DateTime timestamp={emb.timestamp} />}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {msg.reactions.length > 0 && (
+                  <div class="reactions">
+                    {msg.reactions.map((rx) => (
+                      <span class="pill reaction-pill">
+                        {rx.emojiId ? (
+                          <img
+                            class="rx-emoji"
+                            src={`https://cdn.discordapp.com/emojis/${rx.emojiId}.${rx.animated ? "gif" : "png"}?size=32`}
+                            alt={rx.emojiName || "emoji"}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span>{rx.emojiName || "?"}</span>
+                        )}
+                        <span>{rx.count}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById("msg-search") as HTMLInputElement | null;
+  const sortToggle = document.getElementById("sort-toggle") as HTMLButtonElement | null;
+  const msgList = document.getElementById("messages-list");
+  const msgCount = document.getElementById("msg-count");
+
+  if (msgList && searchInput && sortToggle && msgCount) {
+    const items = Array.from(msgList.querySelectorAll<HTMLElement>(".message"));
+
+    const applyFilter = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      for (const item of items) {
+        const hay = item.dataset.search || "";
+        const match = !q || hay.includes(q);
+        item.style.display = match ? "" : "none";
+        if (match) visible++;
+      }
+      msgCount.textContent = q
+        ? `${visible} / ${items.length} message(s)`
+        : `${items.length} message(s)`;
+    };
+
+    searchInput.addEventListener("input", applyFilter);
+
+    sortToggle.addEventListener("click", () => {
+      const current = sortToggle.dataset.order || "asc";
+      const next = current === "asc" ? "desc" : "asc";
+      sortToggle.dataset.order = next;
+      sortToggle.textContent =
+        next === "asc" ? "Order: Oldest first" : "Order: Newest first";
+
+      const sorted = [...items].sort((a, b) => {
+        const ta = BigInt(a.dataset.id || "0");
+        const tb = BigInt(b.dataset.id || "0");
+        if (ta === tb) return 0;
+        return next === "asc" ? (ta < tb ? -1 : 1) : ta > tb ? -1 : 1;
+      });
+      for (const el of sorted) {
+        msgList.appendChild(el);
+      }
+    });
+  }
+</script>
+
+<style>
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-bottom: 1em;
+  }
+
+  .guild-header {
+    margin-bottom: 1.5em;
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .guild-banner :global(img) {
+    width: 100%;
+    max-height: 14em;
+    object-fit: cover;
+  }
+
+  .guild-body {
+    padding: 1.2em;
+  }
+
+  .guild-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    align-items: flex-start;
+  }
+
+  .guild-icon {
+    width: 4.5em;
+    height: 4.5em;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--tertiary-color);
+  }
+
+  .guild-icon :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .guild-meta {
+    flex: 1;
+    min-width: 16em;
+  }
+
+  .guild-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .guild-title-row h2 {
+    margin: 0;
+  }
+
+  .guild-desc {
+    margin: 0.6em 0;
+  }
+
+  .guild-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    font-size: 0.9em;
+    margin-top: 0.4em;
+  }
+
+  .server-details {
+    margin-top: 1em;
+    border-top: 1px solid var(--tertiary-color);
+    padding-top: 0.8em;
+  }
+
+  .server-details summary {
+    cursor: pointer;
+    color: var(--primary-color);
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18em, 100%), 1fr));
+    gap: 1em;
+    margin-top: 0.8em;
+  }
+
+  .details-grid h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+  }
+
+  .meta-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    max-height: 22em;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .meta-list ul {
+    list-style: none;
+    padding-left: 1.2em;
+    margin: 0.25em 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+  }
+
+  .role-row,
+  .user-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .role-swatch {
+    width: 0.8em;
+    height: 0.8em;
+    border: 1px solid var(--tertiary-color);
+    background-color: var(--secondary-color);
+    display: inline-block;
+  }
+
+  .role-icon-wrap,
+  .mini-avatar {
+    width: 1.3em;
+    height: 1.3em;
+    display: inline-block;
+    overflow: hidden;
+  }
+
+  .role-icon-wrap :global(img),
+  .mini-avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: minmax(15em, 19em) minmax(0, 1fr);
+    gap: 1.5em;
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .viewer-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sidebar {
+    padding: 1em;
+    border-radius: 0;
+  }
+
+  .sidebar h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+  }
+
+  .channel-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+
+  .channel-nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.45em 0.6em;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  .channel-nav a:hover {
+    background-color: var(--tertiary-color);
+  }
+
+  .channel-nav a.active {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 10%, var(--background-color));
+    color: var(--primary-color);
+  }
+
+  .sidebar-meta {
+    margin-top: 1em;
+    padding-top: 0.8em;
+    border-top: 1px solid var(--tertiary-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    font-size: 0.88em;
+  }
+
+  .channel-header {
+    padding: 1em;
+    margin-bottom: 1em;
+    border-radius: 0;
+  }
+
+  .channel-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .channel-title-row h2 {
+    margin: 0;
+  }
+
+  .channel-topic {
+    margin: 0.5em 0 0;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    align-items: center;
+    margin-top: 0.9em;
+  }
+
+  .controls .input {
+    flex: 1;
+    min-width: 12em;
+  }
+
+  .messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+  }
+
+  .message {
+    padding: 1em;
+    border-radius: 0;
+  }
+
+  .message:target {
+    outline-color: var(--primary-color);
+  }
+
+  .reply-row {
+    font-size: 0.88em;
+    margin-bottom: 0.5em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+  }
+
+  .msg-header {
+    display: flex;
+    gap: 0.75em;
+    align-items: center;
+  }
+
+  .msg-avatar {
+    width: 2.3em;
+    height: 2.3em;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid var(--tertiary-color);
+  }
+
+  .msg-avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .msg-author-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    align-items: center;
+  }
+
+  .author-name {
+    color: var(--primary-color);
+  }
+
+  .permalink {
+    text-decoration: none;
+    opacity: 0.7;
+  }
+
+  .permalink:hover {
+    opacity: 1;
+  }
+
+  .msg-body {
+    margin-top: 0.6em;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+
+  .msg-body :global(.msg-line) {
+    margin: 0.15em 0;
+  }
+
+  .msg-body :global(.msg-spacer) {
+    height: 0.5em;
+  }
+
+  .msg-body :global(.msg-heading) {
+    margin: 0.4em 0 0.2em;
+    color: var(--primary-color);
+  }
+
+  .msg-body :global(.msg-quote) {
+    display: block;
+    margin: 0.4em 0;
+  }
+
+  .msg-body :global(.msg-list) {
+    margin: 0.3em 0;
+    padding-left: 1.4em;
+  }
+
+  .msg-body :global(.code-block) {
+    background-color: color-mix(in srgb, var(--primary-color) 8%, var(--background-color));
+    border: 1px solid var(--tertiary-color);
+    padding: 0.7em;
+    overflow-x: auto;
+    font-family: monospace;
+  }
+
+  .msg-body :global(.mention) {
+    background-color: color-mix(in srgb, var(--primary-color) 14%, var(--background-color));
+    padding: 0 0.25em;
+    border: 1px solid var(--tertiary-color);
+  }
+
+  .msg-body :global(.inline-emoji) {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: text-bottom;
+  }
+
+  .msg-body :global(.spoiler) {
+    background-color: var(--tertiary-color);
+    color: transparent;
+    padding: 0 0.2em;
+    cursor: pointer;
+  }
+
+  .msg-body :global(.spoiler:hover),
+  .msg-body :global(.spoiler:focus) {
+    color: var(--secondary-color);
+  }
+
+  .attachments {
+    margin-top: 0.75em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+  }
+
+  .attachment-item {
+    border: 1px solid var(--tertiary-color);
+    padding: 0.6em;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .media-link {
+    display: block;
+    max-width: min(36em, 100%);
+  }
+
+  .att-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 0.4em;
+    font-size: 0.85em;
+  }
+
+  .stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 0.6em;
+  }
+
+  .sticker-item img {
+    width: 6em;
+    height: 6em;
+    object-fit: contain;
+    display: block;
+  }
+
+  .embeds {
+    margin-top: 0.75em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+  }
+
+  .embed-card {
+    display: block;
+    padding: 0.75em 1em;
+    max-width: 42em;
+  }
+
+  .embed-title {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0.2em 0;
+  }
+
+  .embed-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    margin-top: 0.5em;
+  }
+
+  .embed-field {
+    flex: 1 1 100%;
+  }
+
+  .embed-field.inline {
+    flex: 1 1 10em;
+  }
+
+  .embed-image,
+  .embed-thumb {
+    max-width: 100%;
+    max-height: 18em;
+    margin-top: 0.5em;
+    display: block;
+  }
+
+  .embed-footer {
+    margin-top: 0.5em;
+    font-size: 0.85em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+  }
+
+  .reactions {
+    margin-top: 0.75em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+  }
+
+  .reaction-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+
+  .rx-emoji {
+    width: 1.1em;
+    height: 1.1em;
+  }
+</style>

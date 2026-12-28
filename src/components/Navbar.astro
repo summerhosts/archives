@@ -1,0 +1,79 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+
+const links = [
+  { href: `${base}/`, label: "Archives", external: false },
+  { href: "https://summerhosts.netlify.app/", label: "Main site", external: true },
+  { href: "https://github.com/summerhosts/archives", label: "GitHub", external: true },
+];
+
+function isActive(href: string, external: boolean): boolean {
+  if (external) return false;
+  return pathname === href || pathname === `${base}`;
+}
+---
+
+<nav class="outline">
+  <a href={`${base}/`} class="text-logo"><h1>Summerhosts Archives</h1></a>
+  <div class="nav-links">
+    {
+      links.map((link) => (
+        <a
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+          class:list={{ active: isActive(link.href, link.external) }}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 2em;
+    gap: 1em;
+    align-items: center;
+
+    border-radius: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    align-items: center;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--primary-color);
+    padding: 0.5em;
+
+    border-bottom: 2px solid transparent;
+    transition: border-bottom-color 200ms;
+
+    box-sizing: content-box;
+  }
+
+  a:hover {
+    border-bottom-color: var(--secondary-color);
+  }
+
+  a.active {
+    border-bottom-color: var(--primary-color);
+  }
+
+  .text-logo h1 {
+    margin: 0.3em;
+  }
+
+  .text-logo:hover {
+    border-bottom-color: transparent !important;
+  }
+</style>

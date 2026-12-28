@@ -1,0 +1,22 @@
+---
+import ArchiveView from "../../components/ArchiveView.astro";
+import { getAllArchives } from "../../lib/archives";
+import type { NormalizedArchive } from "../../types/archive";
+
+export function getStaticPaths() {
+  return getAllArchives().map((archive) => ({
+    params: { archive: archive.slug },
+    props: { archive },
+  }));
+}
+
+interface Props {
+  archive: NormalizedArchive;
+}
+
+const { archive } = Astro.props;
+const activeChannelId =
+  archive.defaultChannelId ?? Object.keys(archive.archivedChannels)[0] ?? "";
+---
+
+<ArchiveView archive={archive} activeChannelId={activeChannelId} />

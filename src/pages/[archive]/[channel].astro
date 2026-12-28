@@ -1,0 +1,48 @@
+---
+import ArchiveView from "../../components/ArchiveView.astro";
+import { getAllArchives } from "../../lib/archives";
+import type { NormalizedArchive } from "../../types/archive";
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { archive: string; channel: string };
+    props: { archive: NormalizedArchive; activeChannelId: string };
+  }> = [];
+
+  for (const archive of getAllArchives()) {
+    const seen = new Set<string>();
+
+    // Canonical channel routes
+    for (const cid of Object.keys(archive.archivedChannels)) {
+      seen.add(cid);
+      paths.push({
+        params: { archive: archive.slug, channel: cid },
+        props: { archive, activeChannelId: cid },
+      });
+    }
+
+    // Legacy /archives/<date>/<guild_id> compatibility routes
+    const fallbackChannelId =
+      archive.defaultChannelId ?? Object.keys(archive.archivedChannels)[0] ?? "";
+    for (const gid of Object.keys(archive.guilds)) {
+      if (seen.has(gid)) continue;
+      seen.add(gid);
+      paths.push({
+        params: { archive: archive.slug, channel: gid },
+        props: { archive, activeChannelId: fallbackChannelId },
+      });
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  archive: NormalizedArchive;
+  activeChannelId: string;
+}
+
+const { archive, activeChannelId } = Astro.props;
+---
+
+<ArchiveView archive={archive} activeChannelId={activeChannelId} />
