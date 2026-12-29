@@ -3,3 +3,4 @@ dist/
 .astro/
 .env
 *.tmp
+graphify-out/
