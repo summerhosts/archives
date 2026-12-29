@@ -51,7 +51,26 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/042c084bfb99c24566a16d77af6aa2aca3ba112e4f16eb990f401294a3a03057.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1576604540466106478.png"
+        "2026-12-28/assets/guilds/roleicon_1576604540466106478.png",
+        "2026-12-29/assets/guilds/roleicon_1576604540466106478.png"
+      ]
+    },
+    "0adcc25adfb4f301ffa9d48b370a06bf4925340ad524f7bb585781e91f79bd42": {
+      "size": 912150,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/0adcc25adfb4f301ffa9d48b370a06bf4925340ad524f7bb585781e91f79bd42.png",
+      "paths": [
+        "2026-12-29/assets/user/banner_1117030742338318346.png"
+      ]
+    },
+    "0d62d007bb687affc48e5f7c1f6e8fd5bd94d72ae9cb9a378cbd8ee1444906c7": {
+      "size": 522372,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/0d62d007bb687affc48e5f7c1f6e8fd5bd94d72ae9cb9a378cbd8ee1444906c7.png",
+      "paths": [
+        "2026-12-29/assets/user/banner_836963172513480723.png"
       ]
     },
     "0d9e5f4bcd147747408fb6e08565c375c09709be3dece66278913739eadbc5f1": {
@@ -60,7 +79,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/0d9e5f4bcd147747408fb6e08565c375c09709be3dece66278913739eadbc5f1.png",
       "paths": [
-        "2026-12-28/assets/guilds/icon_1533809669900992562.png"
+        "2026-12-28/assets/guilds/icon_1533809669900992562.png",
+        "2026-12-29/assets/guilds/icon_1533809669900992562.png"
       ]
     },
     "138ed65fa33898c83ec9e05c9e9aac20a66fe533ccde19ecd1015a8e39eadc3e": {
@@ -74,6 +94,24 @@
         "25 3 2026/assets/messages/attachment_1475928273203757178.png",
         "4 3 2026/messages/attachment_1475928273203757178.png",
         "7 5 2026/assets/messages/attachment_1475928273203757178.png"
+      ]
+    },
+    "16830b024fa05c8e43f3eaa50dabd39b582cc1c7fbe6e5692564a901c5f5ca80": {
+      "size": 4992,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/16830b024fa05c8e43f3eaa50dabd39b582cc1c7fbe6e5692564a901c5f5ca80.png",
+      "paths": [
+        "2026-12-29/assets/guilds/roleicon_1575362777374261259.png"
+      ]
+    },
+    "18113f248a8f0faee1fe9d1f0e2fd459fd03bcfb15b7a01f0a84870001a3e286": {
+      "size": 2630,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/18113f248a8f0faee1fe9d1f0e2fd459fd03bcfb15b7a01f0a84870001a3e286.png",
+      "paths": [
+        "2026-12-29/assets/guilds/roleicon_1579349710433681450.png"
       ]
     },
     "18dd6048ef59963f4d3cf698597cb3d4ec1dcaf4ee10c9681a05dd3586bc2786": {
@@ -95,6 +133,15 @@
       "ia": "https://archive.org/download/summerhosts-attachments/1abb44336045e0d4fe67f520e7d35cd5421b4f4e9d1c281e0ae9737888510c1a.png",
       "paths": [
         "10 3 2026/assets/guilds/banner_841027661420691456.png"
+      ]
+    },
+    "1bce78076f98ba5a4e174e5f6c77142ea37b569d77c20ab63bb83f60dade2089": {
+      "size": 188786,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/1bce78076f98ba5a4e174e5f6c77142ea37b569d77c20ab63bb83f60dade2089.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816192512299008.png"
       ]
     },
     "1d7839295a6dae98872d61bd1eaa64f4d14228919c509184b542a4ea5672e87b": {
@@ -184,6 +231,15 @@
         "16 9 2026/assets/guilds/roleicon_1537969788721168525.png"
       ]
     },
+    "280cccc5b23209111b28b766d52224256b49de2601d900e10c79d4eb4215ded9": {
+      "size": 190641,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/280cccc5b23209111b28b766d52224256b49de2601d900e10c79d4eb4215ded9.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816192201785344.png"
+      ]
+    },
     "29c04649377ef78da37362e897e8c73e1e48f032b36d65417dce135adf8ac72e": {
       "size": 7935670,
       "content_type": "video/mp4",
@@ -228,6 +284,15 @@
         "25 3 2026/assets/messages/attachment_1464741997628756019.png",
         "4 3 2026/messages/attachment_1464741997628756019.png",
         "7 5 2026/assets/messages/attachment_1464741997628756019.png"
+      ]
+    },
+    "2bcc512c98c5a1b2ba6c29f7af6ec5573dd3ef9de650d0e04e5a7ee5964a8a73": {
+      "size": 2256,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/2bcc512c98c5a1b2ba6c29f7af6ec5573dd3ef9de650d0e04e5a7ee5964a8a73.png",
+      "paths": [
+        "2026-12-29/assets/guilds/roleicon_1575364457973030912.png"
       ]
     },
     "3068ffffdeff0e9611654b87e44862f369a7a5643d1a4a3a14209a22e97e14d2": {
@@ -294,7 +359,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/3683fb278944a4af16aa4743f3922742556f2f1afada9a7b1c58031ff09aca37.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1563678404392521759.png"
+        "2026-12-28/assets/guilds/roleicon_1563678404392521759.png",
+        "2026-12-29/assets/guilds/roleicon_1563678404392521759.png"
       ]
     },
     "3730a12226043d4ddc8a2f5bb11e38508d169d3d00ef2be9cb707f99b154af49": {
@@ -330,7 +396,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/445f9ef8585b87d4ce79698b5a7edcbd4276853f31eb40a8615728af42aa3f5f.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1545262926909153370.png"
+        "2026-12-28/assets/guilds/roleicon_1545262926909153370.png",
+        "2026-12-29/assets/guilds/roleicon_1545262926909153370.png"
       ]
     },
     "44775ac30319a0bad51cc3365667328e6551cc9272287aa658da31a58eef2ea6": {
@@ -357,7 +424,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/493381d961cf59e4b6fa9c3d1c7bede007cd7f1a449d2875701a940d66d5b3d9.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_998997092540366869.png"
+        "2026-12-28/assets/user/avatar_998997092540366869.png",
+        "2026-12-29/assets/user/avatar_998997092540366869.png"
       ]
     },
     "4ba36a864f64a3cf22630d8f200a9d828c6d5b242d90c003e8840c1d6369690a": {
@@ -388,7 +456,17 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/4d55105636a34251a853ce1d4b850745657a879078d83597b67ac78ba8866808.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_939585525713633281.png"
+        "2026-12-28/assets/user/avatar_939585525713633281.png",
+        "2026-12-29/assets/user/avatar_939585525713633281.png"
+      ]
+    },
+    "4e9d2885b7995a74c619bc2375b9ce93e2278263c2d43128a07432447f0a2f77": {
+      "size": 144338,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/4e9d2885b7995a74c619bc2375b9ce93e2278263c2d43128a07432447f0a2f77.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816637355860169.png"
       ]
     },
     "5072f1acacc720d250de68306a28c7b203efeed33a5eb101680fa133a76ef25c": {
@@ -449,7 +527,8 @@
       "ext": ".mp4",
       "ia": "https://archive.org/download/summerhosts-attachments/5a56634897292cd3e8ec92907aa41f9e6dd45e70c894883602b88d83a8b9e4f0.mp4",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1581284109001564361.mp4"
+        "2026-12-28/assets/messages/attachment_1581284109001564361.mp4",
+        "2026-12-29/assets/messages/attachment_1581284109001564361.mp4"
       ]
     },
     "5ae26655741c2baa78e1232ce626735c31a2269cf201442ad36ba133eb869f03": {
@@ -468,7 +547,17 @@
       "ext": ".mp4",
       "ia": "https://archive.org/download/summerhosts-attachments/5c14676c3bdd88fdd7d56c39f770ab306ce6e19f2197cfd2e54635ab0770eeee.mp4",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1583558861040652359.mp4"
+        "2026-12-28/assets/messages/attachment_1583558861040652359.mp4",
+        "2026-12-29/assets/messages/attachment_1583558861040652359.mp4"
+      ]
+    },
+    "5e4e2b11deaee108b05543e3126f4607469e6392ec1e31ea7b409d914deb7031": {
+      "size": 5098,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/5e4e2b11deaee108b05543e3126f4607469e6392ec1e31ea7b409d914deb7031.png",
+      "paths": [
+        "2026-12-29/assets/guilds/roleicon_1575290283019731199.png"
       ]
     },
     "5e7f41791825171379c6572c43356e79b97342ae0a290e40668f5ffaba3c14ef": {
@@ -478,6 +567,15 @@
       "ia": "https://archive.org/download/summerhosts-attachments/5e7f41791825171379c6572c43356e79b97342ae0a290e40668f5ffaba3c14ef.png",
       "paths": [
         "16 9 2026/assets/messages/attachment_1545605201237639310.png"
+      ]
+    },
+    "5f1a41f33da026d7f02117c76412b99dbb0b89e302b9b226b6108031f3183101": {
+      "size": 2148073,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/5f1a41f33da026d7f02117c76412b99dbb0b89e302b9b226b6108031f3183101.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585814434297684099.png"
       ]
     },
     "605cf4e9289096a2aabddff7d162c67d9582cb904dcb89fa96f8d05b8fe72bd3": {
@@ -490,13 +588,23 @@
         "25 3 2026/assets/guilds/roleicon_1477640272572715038.png"
       ]
     },
+    "60db9843206654ba73042e44a9e606a9656e7546cda23d5f3a813328916b5502": {
+      "size": 227810,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/60db9843206654ba73042e44a9e606a9656e7546cda23d5f3a813328916b5502.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585815380058968184.png"
+      ]
+    },
     "63783fc03b0a9f3044a294f10f72265090b7c78b235c62d0ca42a97da727455f": {
       "size": 132428,
       "content_type": "image/png",
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/63783fc03b0a9f3044a294f10f72265090b7c78b235c62d0ca42a97da727455f.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_1307986077658648577.png"
+        "2026-12-28/assets/user/avatar_1307986077658648577.png",
+        "2026-12-29/assets/user/avatar_1307986077658648577.png"
       ]
     },
     "6eabcb6ad75711c6230623293d56fb96604939d0061563ccc53d746678f0dc43": {
@@ -545,7 +653,17 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/768d958c372899f6f2758b3042d2585cc1fa48d87413bdd5ca9ee50c03658306.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1579405715246678026.png"
+        "2026-12-28/assets/messages/attachment_1579405715246678026.png",
+        "2026-12-29/assets/messages/attachment_1579405715246678026.png"
+      ]
+    },
+    "7859ed031649ccb7322f4073976fbf415be996f56174dc027517c2b19b0bcda4": {
+      "size": 36501,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/7859ed031649ccb7322f4073976fbf415be996f56174dc027517c2b19b0bcda4.png",
+      "paths": [
+        "2026-12-29/assets/guilds/icon_1568530996461314158.png"
       ]
     },
     "7998e95797b3b1d15dbed68948fb05dca96118729adc99bf5437635dd3f2f3d3": {
@@ -554,7 +672,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/7998e95797b3b1d15dbed68948fb05dca96118729adc99bf5437635dd3f2f3d3.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1584362927404880002.png"
+        "2026-12-28/assets/guilds/roleicon_1584362927404880002.png",
+        "2026-12-29/assets/guilds/roleicon_1584362927404880002.png"
       ]
     },
     "7ab1e50915a9980fad5bb0ab8db6c56fc163ae37f4011635cae7773c14845654": {
@@ -572,7 +691,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/7bf90644e0d3699b1d61caa0abe96e29c62950539fecdc36526bda740ae09157.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1580688442403061790.png"
+        "2026-12-28/assets/messages/attachment_1580688442403061790.png",
+        "2026-12-29/assets/messages/attachment_1580688442403061790.png"
       ]
     },
     "7c46fefd5e14da563976601e5b174f102f2cfab40d4c5c846dbe60b924dca130": {
@@ -591,7 +711,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/7cb545014d169957d4901e32e0f24fdba680ac87baf133cf5b440ca4ce13b335.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1537969788721168525.png"
+        "2026-12-28/assets/guilds/roleicon_1537969788721168525.png",
+        "2026-12-29/assets/guilds/roleicon_1537969788721168525.png"
       ]
     },
     "7e3c77b20dad3e6c5301aabe1d239347134138f24fecbe41d9e88b66091d8564": {
@@ -686,7 +807,8 @@
       "ext": ".mp4",
       "ia": "https://archive.org/download/summerhosts-attachments/886c981d87835eee02346bde04f615c22d48e27b9e5268957a7635674cd125d1.mp4",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1584364574575169688.mp4"
+        "2026-12-28/assets/messages/attachment_1584364574575169688.mp4",
+        "2026-12-29/assets/messages/attachment_1584364574575169688.mp4"
       ]
     },
     "88b12dc84072dcd9d7209f0f09577c5720961e8b635160448d204161a5bb3ff0": {
@@ -728,7 +850,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/8cecfa445b36df2d418f6bb2c93e0afb75b309575d8acba5ae158c7aac71fedc.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1579405714974052413.png"
+        "2026-12-28/assets/messages/attachment_1579405714974052413.png",
+        "2026-12-29/assets/messages/attachment_1579405714974052413.png"
       ]
     },
     "8d9f23b867374632a92624dcaac3f324ed876764a6bf2e1819a63246c1df8c25": {
@@ -748,6 +871,15 @@
       "ia": "https://archive.org/download/summerhosts-attachments/8f6fba5dff4940a125f01ad260c3415e8e414f1637051a539b61a48d89ab2af8.png",
       "paths": [
         "7 5 2026/assets/messages/attachment_1498719896752623626.png"
+      ]
+    },
+    "90eb91c92836b01511b8d30079d638609d382114ba5f1bdfbefacbd478f081fd": {
+      "size": 180303,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/90eb91c92836b01511b8d30079d638609d382114ba5f1bdfbefacbd478f081fd.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816190931042354.png"
       ]
     },
     "9278e5a2187b8c2912a5feea8655934e2796b55c9a383022f49b7d6a223a303d": {
@@ -771,6 +903,15 @@
         "25 3 2026/assets/messages/attachment_1474048115035344918.png",
         "4 3 2026/messages/attachment_1474048115035344918.png",
         "7 5 2026/assets/messages/attachment_1474048115035344918.png"
+      ]
+    },
+    "9545f344873d8a3aee840a50e153a126950977eff6d0227675f79ac1b27a6eaa": {
+      "size": 186077,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/9545f344873d8a3aee840a50e153a126950977eff6d0227675f79ac1b27a6eaa.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816191232905287.png"
       ]
     },
     "9b0388ed3fe6f233c39788c531d6f6a2e0f992699f513698e4af4a68a132371d": {
@@ -813,7 +954,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/9c844068aa1cde4453c8dd59c0b8919d3a2655a7cca8e6251b3bb2485c7509ee.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1579283589424619694.png"
+        "2026-12-28/assets/messages/attachment_1579283589424619694.png",
+        "2026-12-29/assets/messages/attachment_1579283589424619694.png"
       ]
     },
     "9c84729b9e6e481ea380a174921de495bb325a488c8fc1de9b8ec9f3aebba7a7": {
@@ -840,7 +982,17 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/9cb5f6ad3e447c5d7e889e491625bb937a5eb35c3539a5b5bb62d23f5d0760f3.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1550328225828438098.png"
+        "2026-12-28/assets/guilds/roleicon_1550328225828438098.png",
+        "2026-12-29/assets/guilds/roleicon_1550328225828438098.png"
+      ]
+    },
+    "9d1d47c21c92c37e21123ab2eea066e26076ccf3dd49fb487b8a0157d4705d43": {
+      "size": 2405,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/9d1d47c21c92c37e21123ab2eea066e26076ccf3dd49fb487b8a0157d4705d43.png",
+      "paths": [
+        "2026-12-29/assets/user/banner_1049816501567373383.png"
       ]
     },
     "9de0544c4d23e2a9f4fa4a15e0ec7f180a6c42e4b96f8b39c593e324518afc2e": {
@@ -849,7 +1001,17 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/9de0544c4d23e2a9f4fa4a15e0ec7f180a6c42e4b96f8b39c593e324518afc2e.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_836963172513480723.png"
+        "2026-12-28/assets/user/avatar_836963172513480723.png",
+        "2026-12-29/assets/user/avatar_836963172513480723.png"
+      ]
+    },
+    "9ec49f1cb0772fe9cdd675d4d57b91c3659cc10192fc20ef2946469f3e485d4b": {
+      "size": 159910,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/9ec49f1cb0772fe9cdd675d4d57b91c3659cc10192fc20ef2946469f3e485d4b.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816191581167658.png"
       ]
     },
     "9f05519e4cf41075b93893f0e89a6f008a8f06f7be5a5ad9d441857c2cdbc7b9": {
@@ -858,7 +1020,8 @@
       "ext": ".mp4",
       "ia": "https://archive.org/download/summerhosts-attachments/9f05519e4cf41075b93893f0e89a6f008a8f06f7be5a5ad9d441857c2cdbc7b9.mp4",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1580858126167449711.mp4"
+        "2026-12-28/assets/messages/attachment_1580858126167449711.mp4",
+        "2026-12-29/assets/messages/attachment_1580858126167449711.mp4"
       ]
     },
     "a0aa88abd4d3f82a79f81503958f6d276d24e5eee11d7182f831f4b014873e20": {
@@ -888,7 +1051,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/a601028011e82267525b96d9183f4ecd9bdfd4bf11dc5cbeb56f34506362d9c6.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1570432242990186637.png"
+        "2026-12-28/assets/guilds/roleicon_1570432242990186637.png",
+        "2026-12-29/assets/guilds/roleicon_1570432242990186637.png"
       ]
     },
     "ac20a6296508edbf4d37ceba285d9aa6b1a619145aae7edc59796ffbd918753b": {
@@ -927,7 +1091,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/ae2d35a5193b867742b9e81a7ad7ed89dfe5d078225eebac5a037bb7ad42bd6e.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1580050766348157050.png"
+        "2026-12-28/assets/messages/attachment_1580050766348157050.png",
+        "2026-12-29/assets/messages/attachment_1580050766348157050.png"
       ]
     },
     "aee119e4db56bd70de4794bfcef1fb2e36b32179351ddc25397f8f481c3d06ec": {
@@ -983,7 +1148,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/b575669663ab3d28ed379ebd98bc9505aa3bf1b8759d2570663d8f2898573b04.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1537977460237533266.png"
+        "2026-12-28/assets/guilds/roleicon_1537977460237533266.png",
+        "2026-12-29/assets/guilds/roleicon_1537977460237533266.png"
       ]
     },
     "b6eed39714acd7adb0073977ecec7947c0fb258b82f8f388923b10caece92a20": {
@@ -1001,7 +1167,17 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/ba8f0cbf1347f7160c8c42fbfdab7557ac8d44a3ea96062e33716c45bd6604c3.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1576604676818735214.png"
+        "2026-12-28/assets/guilds/roleicon_1576604676818735214.png",
+        "2026-12-29/assets/guilds/roleicon_1576604676818735214.png"
+      ]
+    },
+    "bd67e72b767a45d27b6ab066b340bf9a92d1d8f771b30581335461ee4ced72b0": {
+      "size": 6028,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/bd67e72b767a45d27b6ab066b340bf9a92d1d8f771b30581335461ee4ced72b0.png",
+      "paths": [
+        "2026-12-29/assets/guilds/roleicon_1575368125241888839.png"
       ]
     },
     "bf1d7b0ba10ea30df365fdd5f6f11cc8d4999e9f50383af3aecb81b635a78837": {
@@ -1010,7 +1186,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/bf1d7b0ba10ea30df365fdd5f6f11cc8d4999e9f50383af3aecb81b635a78837.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_1049816501567373383.png"
+        "2026-12-28/assets/user/avatar_1049816501567373383.png",
+        "2026-12-29/assets/user/avatar_1049816501567373383.png"
       ]
     },
     "c473ea396050e05f2f1785dfbbef23007e596fa747737b500cc72fb79e631015": {
@@ -1019,7 +1196,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/c473ea396050e05f2f1785dfbbef23007e596fa747737b500cc72fb79e631015.png",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1584239728516145283.png"
+        "2026-12-28/assets/messages/attachment_1584239728516145283.png",
+        "2026-12-29/assets/messages/attachment_1584239728516145283.png"
       ]
     },
     "c5c01e49d84bbcfb2e1289e9058fcb0871223d955d4f2a7beea8173856a8c65d": {
@@ -1047,7 +1225,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/ca52fa2554bc5576a13d3b6d79728889bca615f71e52ba08d2d553a37f491ea4.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1563946124509712476.png"
+        "2026-12-28/assets/guilds/roleicon_1563946124509712476.png",
+        "2026-12-29/assets/guilds/roleicon_1563946124509712476.png"
       ]
     },
     "cc9c6bb048340b3ea5cbf71fd968b06df115bbfd1daee021f5404678b9d78ffc": {
@@ -1056,7 +1235,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/cc9c6bb048340b3ea5cbf71fd968b06df115bbfd1daee021f5404678b9d78ffc.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1576605186896433252.png"
+        "2026-12-28/assets/guilds/roleicon_1576605186896433252.png",
+        "2026-12-29/assets/guilds/roleicon_1576605186896433252.png"
       ]
     },
     "cd1e8eff629a51df45651e3c43969c1a662344d244a76a8ad6a96fd6b7523dd3": {
@@ -1065,7 +1245,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/cd1e8eff629a51df45651e3c43969c1a662344d244a76a8ad6a96fd6b7523dd3.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1577945905561206864.png"
+        "2026-12-28/assets/guilds/roleicon_1577945905561206864.png",
+        "2026-12-29/assets/guilds/roleicon_1577945905561206864.png"
       ]
     },
     "cec2f60c3545d075eeb911cab9c77793c986061266becf79126c8674128c82bb": {
@@ -1143,7 +1324,8 @@
       "ext": ".mp4",
       "ia": "https://archive.org/download/summerhosts-attachments/d57b2899adb6ce7710f46160ca6d9a7e1f722263336c918cec1c805a9dd3eef6.mp4",
       "paths": [
-        "2026-12-28/assets/messages/attachment_1584624967675285524.mp4"
+        "2026-12-28/assets/messages/attachment_1584624967675285524.mp4",
+        "2026-12-29/assets/messages/attachment_1584624967675285524.mp4"
       ]
     },
     "d5f507decabec615977556e99c68fd1ffce746b742dcf8eb87ec4fb4a88cd42f": {
@@ -1187,7 +1369,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/d76d1f5d730ce6909934379de6b679ddcf3a0bcbdd8f5e5e1b805d992cb2409b.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1578035553763467394.png"
+        "2026-12-28/assets/guilds/roleicon_1578035553763467394.png",
+        "2026-12-29/assets/guilds/roleicon_1578035553763467394.png"
       ]
     },
     "d95ac14cafe66d5f0ccc7deb74aa56fc37b20548a6f9d0129d01e2222d107747": {
@@ -1305,7 +1488,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/e06624b9fc24715de2f511d7bd4dbe4b13b7df659907ada271fcd70b900cbf38.png",
       "paths": [
-        "2026-12-28/assets/guilds/roleicon_1582334652268412978.png"
+        "2026-12-28/assets/guilds/roleicon_1582334652268412978.png",
+        "2026-12-29/assets/guilds/roleicon_1582334652268412978.png"
       ]
     },
     "e36bad3ae187d6f52b32432004972449603d7b4381ee03c264cb3d6fc90d4589": {
@@ -1349,6 +1533,15 @@
         "17 7 2026/assets/guilds/roleicon_914513364678492160.png",
         "30 6 2026/assets/guilds/roleicon_914513364678492160.png",
         "7 5 2026/assets/guilds/roleicon_914513364678492160.png"
+      ]
+    },
+    "e958adb33e1a389b19e035e023894d4899d6b56405dd5f357424c662719f9342": {
+      "size": 201728,
+      "content_type": "image/png",
+      "ext": ".png",
+      "ia": "https://archive.org/download/summerhosts-attachments/e958adb33e1a389b19e035e023894d4899d6b56405dd5f357424c662719f9342.png",
+      "paths": [
+        "2026-12-29/assets/messages/attachment_1585816193053368400.png"
       ]
     },
     "ea27b0299bbca5549fcda613f88f92147c63c68f2b0b0b12e4d350d0b7792e44": {
@@ -1405,7 +1598,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/ef43e7de8e9b5999de2766ffd5d3b9eb0edc19dbc755f49f7de3f2d50f8c6df2.png",
       "paths": [
-        "2026-12-28/assets/user/avatar_1117030742338318346.png"
+        "2026-12-28/assets/user/avatar_1117030742338318346.png",
+        "2026-12-29/assets/user/avatar_1117030742338318346.png"
       ]
     },
     "f02e12ba2827d6bc00d6091d667031f98ed04aa071c624857fd6bebe6ebd988f": {
@@ -1423,7 +1617,8 @@
       "ext": ".png",
       "ia": "https://archive.org/download/summerhosts-attachments/f1595578077fd17f9c9e59ab8c4b977c5046039904ef5d884b67fd608691c7b2.png",
       "paths": [
-        "2026-12-28/assets/guilds/banner_1533809669900992562.png"
+        "2026-12-28/assets/guilds/banner_1533809669900992562.png",
+        "2026-12-29/assets/guilds/banner_1533809669900992562.png"
       ]
     },
     "f15daa4f92b26bc22c905a264c261dd8f42ccd1d4eeac7d2d693fca2be6c8543": {
@@ -1443,7 +1638,8 @@
       "paths": [
         "14 10 2026/assets/guilds/roleicon_1533811094949466122.png",
         "16 9 2026/assets/guilds/roleicon_1533811094949466122.png",
-        "2026-12-28/assets/guilds/roleicon_1533811094949466122.png"
+        "2026-12-28/assets/guilds/roleicon_1533811094949466122.png",
+        "2026-12-29/assets/guilds/roleicon_1533811094949466122.png"
       ]
     },
     "f203a0fbd43c1a9316a6dc9fb5aa8b28c46b8fde7c0ff51937e3b3a84bee7031": {
